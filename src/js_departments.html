@@ -1,0 +1,264 @@
+<script>
+/* ===== Pantalla Departments: departamentos, roles y plantillas de tarifas por rol ===== */
+const Dep = {
+  filters: { search: '', status: '' },
+  list: { items: [], counts: { all: 0, active: 0, inactive: 0 } },
+  selectedId: null,
+  detail: null,
+  open: {},
+  rsearch: {},
+  collapsed: false,
+  reqList: 0,
+  reqDetail: 0,
+
+  async loadList() {
+    const req = ++Dep.reqList;
+    try {
+      const r = await api('departments.list', Dep.filters);
+      if (req !== Dep.reqList) return;
+      Dep.list = r;
+      Dep.renderChips();
+      Dep.renderList();
+    } catch (e) { toast(errMsg(e), 'error'); }
+  },
+
+  renderChips() {
+    const c = Dep.list.counts;
+    const chip = (key, label, n) => html`<button type="button" class="chip" data-action="dep-chip" data-id="${key}" aria-pressed="${(Dep.filters.status || 'all') === key}">${label} (${n})</button>`;
+    const chipsBox = document.getElementById('dep-chips');
+    if (!chipsBox) return; // la pantalla cambió mientras llegaba la respuesta
+    chipsBox.innerHTML = html`${chip('all', 'All', c.all)}${chip('active', 'Active', c.active)}${chip('inactive', 'Inactive', c.inactive)}`.s;
+  },
+
+  renderList() {
+    const ul = document.getElementById('dep-list');
+    if (!ul) return;
+    if (!Dep.list.items.length) { ul.innerHTML = '<li class="empty">No departments found.</li>'; return; }
+    ul.innerHTML = Dep.list.items.map((d) => html`
+      <li class="list-item${d.id === Dep.selectedId ? ' is-selected' : ''}${d.status === 'inactive' ? ' is-off' : ''}">
+        <button type="button" class="list-main" data-action="dep-select" data-id="${d.id}" aria-pressed="${d.id === Dep.selectedId}">
+          <span class="avatar">${icon('users')}</span>
+          <span class="grow">
+            <b class="truncate">${d.name}${d.status === 'inactive' ? ' · Inactive' : ''}</b>
+            <span class="sub">${d.rolesCount} ${d.rolesCount === 1 ? 'Role' : 'Roles'}</span>
+            <span class="sub">${d.employeesCount} ${d.employeesCount === 1 ? 'Employee' : 'Employees'}</span>
+          </span>
+        </button>
+        ${kebab('Actions for ' + d.name, [
+          { action: 'dep-details', label: 'Details', id: d.id },
+          { action: 'dep-edit', label: 'Edit', id: d.id },
+          { action: 'dep-toggle', label: d.status === 'active' ? 'Inactivate' : 'Activate', id: d.id },
+        ])}
+      </li>`.s).join('');
+  },
+
+  async select(id) {
+    Dep.selectedId = id;
+    Dep.open = {}; Dep.rsearch = {}; Dep.detail = null; Assign.editing = null;
+    Dep.renderList();
+    Dep.renderDetail();
+    await Dep.loadDetail();
+  },
+
+  async loadDetail() {
+    if (!Dep.selectedId) return;
+    const req = ++Dep.reqDetail;
+    try {
+      const d = await api('departments.get', { id: Dep.selectedId });
+      if (req !== Dep.reqDetail) return;
+      Dep.detail = d;
+      Dep.renderDetail();
+    } catch (e) { toast(errMsg(e), 'error'); }
+  },
+
+  renderDetail() {
+    const box = document.getElementById('dep-detail');
+    if (!box) return;
+    if (!Dep.selectedId) { box.innerHTML = '<div class="empty">Select a department to see its roles and fees.</div>'; return; }
+    const d = Dep.detail;
+    if (!d) { box.innerHTML = '<p class="muted">Loading…</p>'; return; }
+    box.innerHTML = html`
+      <div class="detail-head">
+        <div class="row">
+          <h2 class="panel-title">${d.name}</h2>
+        </div>
+        <button type="button" class="btn btn-brand" data-action="role-add">Add role</button>
+      </div>
+      ${d.roles.length ? d.roles.map((r) => Dep.renderRole(r)) : html`<div class="empty">This department has no roles yet.</div>`}`.s;
+    d.roles.forEach((r) => { if (Dep.open[r.id]) Dep.renderTemplates(r.id); });
+  },
+
+  renderRole(r) {
+    const open = !!Dep.open[r.id];
+    return html`
+      <div class="acc">
+        <div class="acc-head">
+          <button type="button" class="acc-toggle" data-action="role-toggle" data-id="${r.id}" aria-expanded="${open}" aria-controls="role-${r.id}">
+            ${icon(open ? 'down' : 'right')}<span>${r.name}${r.status === 'inactive' ? ' · Inactive' : ''}</span></button>
+          ${kebab('Actions for ' + r.name, [
+            { action: 'role-edit', label: 'Rename', id: r.id },
+            { action: 'role-status', label: r.status === 'active' ? 'Inactivate' : 'Activate', id: r.id },
+          ])}
+        </div>
+        ${open ? html`<div class="acc-body" id="role-${r.id}">
+          <div class="toolbar">
+            <div><label class="lbl" for="tsearch-${r.id}">Search</label>
+              <div class="search"><input id="tsearch-${r.id}" class="input" type="search" placeholder="Search..." data-input="tpl-search" data-id="${r.id}" value="${Dep.rsearch[r.id] || ''}" autocomplete="off">${icon('search')}</div></div>
+            <button type="button" class="btn btn-accent" data-action="tpl-add" data-id="${r.id}">Add fee</button>
+          </div>
+          <div id="tpl-${r.id}"></div></div>` : ''}
+      </div>`;
+  },
+
+  renderTemplates(roleId) {
+    const box = document.getElementById('tpl-' + roleId);
+    const role = Dep.detail && Dep.detail.roles.find((r) => r.id === roleId);
+    if (!box || !role) return;
+    const q = (Dep.rsearch[roleId] || '').trim().toLowerCase();
+    const rows = role.fees.filter((t) => !q || t.name.toLowerCase().includes(q) || t.code.toLowerCase().includes(q));
+    box.innerHTML = Assign.tableHtml(rows, 'role').s;
+  },
+
+
+};
+
+Assign.ctx.role = {
+  ownerKey: 'roleId',
+  api: { options: 'roleFees.options', add: 'roleFees.add', setPrice: 'roleFees.setPrice', remove: 'roleFees.remove' },
+  render: () => (Dep.detail ? Dep.detail.roles : []).forEach((r) => { if (Dep.open[r.id]) Dep.renderTemplates(r.id); }),
+  reload: () => Dep.loadDetail(),
+};
+
+Pages['/departments'] = {
+  title: 'Departments',
+  mount(el) {
+    Dep.filters = { search: '', status: '' };
+    Dep.selectedId = null; Dep.detail = null; Dep.collapsed = false; Dep.open = {}; Dep.rsearch = {};
+    el.innerHTML = html`
+      <div class="page-head"><h1 class="page-title">Departments</h1><button type="button" class="btn btn-accent" data-action="dep-create">Create Department</button></div>
+      <div class="split" id="dep-split">
+        <button type="button" class="collapse-tab" data-action="dep-collapse" aria-expanded="true" aria-label="Hide department list"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 4v16L4 12z"/></svg></button>
+        <section class="split-left" aria-label="Department list">
+          <div><label class="lbl" for="dep-search">Search</label>
+            <div class="search"><input id="dep-search" class="input" type="search" placeholder="Search..." data-input="dep-search" autocomplete="off">${icon('search')}</div></div>
+          <div class="chips" id="dep-chips"></div>
+          <ul class="list" id="dep-list"><li class="empty">Loading…</li></ul>
+        </section>
+        <section class="split-right" id="dep-detail" aria-label="Roles and fees"></section>
+      </div>`.s;
+    Dep.renderChips();
+    Dep.renderDetail();
+    Dep.loadList();
+  },
+};
+
+Inputs['dep-search'] = (el) => { Dep.filters.search = el.value; Dep.loadList(); };
+Actions['dep-chip'] = (el) => { Dep.filters.status = el.dataset.id === 'all' ? '' : el.dataset.id; Dep.loadList(); };
+Actions['dep-select'] = (el) => Dep.select(el.dataset.id);
+Actions['dep-collapse'] = () => {
+  Dep.collapsed = !Dep.collapsed;
+  document.getElementById('dep-split').classList.toggle('is-collapsed', Dep.collapsed);
+  setCollapseTab(document.querySelector('#dep-split .collapse-tab'), Dep.collapsed, 'department');
+};
+
+/* ----- Departamentos y roles: formularios de un solo campo ----- */
+function nameForm(title, label, value, save) {
+  nameForm.save = save;
+  Modal.open({ title, body: html`
+    <form data-submit="name-form" class="stack" novalidate>
+      ${field(label, 'name', value, { required: true, max: 80 })}
+      <div class="actions"><button type="submit" class="btn btn-accent">${value ? 'Save' : 'Create'}</button></div>
+    </form>` });
+}
+Submits['name-form'] = async (form, data, btn) => {
+  Modal.hideError();
+  try { await busy(btn, () => nameForm.save(data.name)); Modal.close(); }
+  catch (e) { Modal.error(errMsg(e)); }
+};
+
+/* ----- Departamento: crear / editar (nombre, encargado, descripción) ----- */
+async function openDepForm(id) {
+  try {
+    const [cur, emps] = await Promise.all([id ? api('departments.get', { id }) : null, api('employees.options')]);
+    // Solo empleados activos pueden ser encargados; se conserva el actual aunque ya esté inactivo.
+    const managers = emps.filter((e) => e.status === 'active' || (cur && e.id === cur.managerId));
+    Modal.open({ title: cur ? 'Edit Department' : 'Add Department', body: html`
+      <form data-submit="dep-form" class="stack" novalidate>
+        <input type="hidden" name="id" value="${cur ? cur.id : ''}">
+        ${field('Name', 'name', cur && cur.name, { required: true, max: 80, placeholder: 'Insert a name' })}
+        ${selectField('Manager', 'managerId', [{ value: '', label: 'None' }].concat(managers.map((e) => ({ value: e.id, label: e.name + (e.status === 'inactive' ? ' (inactive)' : '') }))), cur && cur.managerId)}
+        ${field('Description', 'description', cur && cur.description, { textarea: true, max: 500, placeholder: 'Insert a description...' })}
+        <div class="actions"><button type="submit" class="btn btn-accent">${cur ? 'Save' : 'Create'}</button></div>
+      </form>` });
+  } catch (e) { toast(errMsg(e), 'error'); }
+}
+Submits['dep-form'] = async (form, data, btn) => {
+  Modal.hideError();
+  try {
+    const r = await busy(btn, () => (data.id ? api('departments.update', data) : api('departments.create', data)));
+    Modal.close();
+    toast(data.id ? 'Department updated' : 'Department created');
+    await Dep.loadList();
+    if (!data.id) Dep.select(r.id);
+    else if (data.id === Dep.selectedId) Dep.loadDetail();
+  } catch (e) { Modal.error(errMsg(e)); }
+};
+Actions['dep-create'] = () => openDepForm(null);
+Actions['dep-edit'] = (el) => openDepForm(el.dataset.id);
+
+Actions['dep-details'] = async (el) => {
+  try {
+    const d = await api('departments.get', { id: el.dataset.id });
+    const row = (k, v) => html`<dt>${k}</dt><dd style="white-space:pre-line">${v || '-'}</dd>`;
+    Modal.open({ title: 'Details', body: html`
+      <dl class="detail-list" style="margin:0">
+        ${row('Name', d.name)}${row('Manager', d.manager)}${row('Description', d.description)}
+        <div class="detail-meta"><div><dt>Created at</dt><dd>${fmtDate(d.createdAt)}</dd></div><div><dt>Status</dt><dd>${cap(d.status)}</dd></div></div>
+      </dl>
+      <div class="actions actions-split">
+        <button type="button" class="btn ${d.status === 'active' ? 'btn-danger' : 'btn-brand'}" data-action="dep-toggle" data-id="${d.id}">${d.status === 'active' ? 'Inactivate' : 'Activate'}</button>
+        <button type="button" class="btn btn-accent" data-action="dep-edit" data-id="${d.id}">Edit</button>
+      </div>` });
+  } catch (e) { toast(errMsg(e), 'error'); }
+};
+Actions['dep-toggle'] = async (el) => {
+  const d = Dep.list.items.find((x) => x.id === el.dataset.id);
+  if (!d) return;
+  const to = d.status === 'active' ? 'inactive' : 'active';
+  const label = to === 'inactive' ? 'Inactivate' : 'Activate';
+  if (!(await confirmDialog(label + ' department', label + ' ' + d.name + '?', label, to === 'inactive'))) return;
+  try { await api('departments.setStatus', { id: d.id, status: to }); toast('Department updated'); Dep.loadList(); if (d.id === Dep.selectedId) Dep.loadDetail(); }
+  catch (e) { toast(errMsg(e), 'error'); }
+};
+
+Actions['role-add'] = () => nameForm('Add role', 'Role name', '', async (name) => {
+  await api('roles.create', { departmentId: Dep.selectedId, name });
+  toast('Role created'); Dep.loadList(); Dep.loadDetail();
+});
+Actions['role-edit'] = (el) => {
+  const r = Dep.detail.roles.find((x) => x.id === el.dataset.id);
+  if (r) nameForm('Rename role', 'Role name', r.name, async (name) => {
+    await api('roles.update', { id: r.id, name });
+    toast('Role updated'); Dep.loadDetail();
+  });
+};
+Actions['role-status'] = async (el) => {
+  const r = Dep.detail.roles.find((x) => x.id === el.dataset.id);
+  if (!r) return;
+  const to = r.status === 'active' ? 'inactive' : 'active';
+  const label = to === 'inactive' ? 'Inactivate' : 'Activate';
+  if (!(await confirmDialog(label + ' role', label + ' ' + r.name + '?', label, to === 'inactive'))) return;
+  try { await api('roles.setStatus', { id: r.id, status: to }); toast('Role updated'); Dep.loadList(); Dep.loadDetail(); }
+  catch (e) { toast(errMsg(e), 'error'); }
+};
+Actions['role-toggle'] = (el) => {
+  Dep.open[el.dataset.id] = !Dep.open[el.dataset.id];
+  Dep.renderDetail();
+  const b = document.querySelector('[data-action=role-toggle][data-id="' + el.dataset.id + '"]');
+  if (b) b.focus();
+};
+
+/* ----- Plantillas de tarifas por rol ----- */
+Inputs['tpl-search'] = (el) => { Dep.rsearch[el.dataset.id] = el.value; Dep.renderTemplates(el.dataset.id); };
+Actions['tpl-add'] = (el) => Assign.openAdd('role', el.dataset.id);
+</script>

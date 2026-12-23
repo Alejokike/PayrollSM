@@ -1,0 +1,110 @@
+<script>
+/* ===== Tarifas asignadas (con precio) a un empleado o a un rol =====
+ * Las tarifas se crean en su propia pantalla (Fees). Aquí solo se asignan, se ajusta su precio
+ * directamente en la tabla y se retiran. Lo usan Employees (kind "employee") y Departments (kind "role"). */
+const Assign = {
+  editing: null, // "kind:id" de la fila cuyo precio se está editando
+  ctx: {},       // kind → { ownerKey, api: {options, add, setPrice, remove}, render(), reload() }
+  pending: null, // { kind, ownerId } mientras está abierto el modal "Add fee"
+  types: {},     // feeId → tipo, para rotular el precio en el modal
+
+  unit: (type) => (type === 'hourly' ? '$/h' : '$'),
+  fmt(it) {
+    const n = Number(it.price).toFixed(2).replace(/\.00$/, '');
+    return n + (it.type === 'hourly' ? ' $/h' : ' $');
+  },
+
+  tableHtml(items, kind) {
+    return html`<div class="table-wrap"><table class="grid">
+      <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Price</th><th scope="col">Date</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>${items.length ? items.map((it) => Assign.row(it, kind)) : html`<tr><td colspan="5" class="empty">No fees assigned yet.</td></tr>`}</tbody>
+    </table></div>`;
+  },
+
+  row(it, kind) {
+    const editing = Assign.editing === kind + ':' + it.id;
+    const price = editing
+      ? html`<span class="inline-edit"><input class="input inline-price" type="text" inputmode="decimal" maxlength="10" value="${it.price}" aria-label="Price for ${it.name}" data-kind="${kind}" data-id="${it.id}"><span>${Assign.unit(it.type)}</span></span>`
+      : Assign.fmt(it);
+    const ops = editing
+      ? html`<button type="button" class="icon-btn" data-action="afee-save" data-kind="${kind}" data-id="${it.id}" aria-label="Save price for ${it.name}">${icon('check')}</button>
+             <button type="button" class="icon-btn" data-action="afee-cancel" data-kind="${kind}" data-id="${it.id}" aria-label="Cancel">${icon('close')}</button>`
+      : html`<button type="button" class="icon-btn" data-action="afee-edit" data-kind="${kind}" data-id="${it.id}" aria-label="Edit price of ${it.name}">${icon('edit')}</button>
+             <button type="button" class="icon-btn" data-action="afee-del" data-kind="${kind}" data-id="${it.id}" aria-label="Remove ${it.name}">${icon('trash')}</button>`;
+    return html`<tr><td>${it.code}</td><td>${it.name}</td><td>${price}</td><td>${fmtDate(it.date)}</td><td class="ops">${ops}</td></tr>`;
+  },
+
+  /** Modal "Add fee": elige una tarifa del catálogo que aún no esté asignada y fija su precio. */
+  async openAdd(kind, ownerId) {
+    const c = Assign.ctx[kind];
+    try {
+      const opts = await api(c.api.options, { [c.ownerKey]: ownerId });
+      Assign.pending = { kind, ownerId };
+      Assign.types = {};
+      opts.forEach((o) => { Assign.types[o.id] = o.type; });
+      if (!opts.length) {
+        Modal.open({ title: 'Add fee', body: html`<p>All active fees are already assigned here. New fees are created in <a class="link" href="#/fees">Work Force › Fees</a>.</p>
+          <div class="actions"><button type="button" class="btn btn-brand" data-action="modal-close">Close</button></div>` });
+        return;
+      }
+      Modal.open({ title: 'Add fee', body: html`
+        <form data-submit="afee-add" class="stack" novalidate>
+          ${selectField('Fee', 'feeId', [{ value: '', label: 'Select a fee' }].concat(opts.map((o) => ({ value: o.id, label: o.name + ' · ' + cap(o.type) }))), '', { required: true, change: 'afee-pick' })}
+          ${field('Price', 'price', '', { required: true, inputmode: 'decimal', max: 10, placeholder: '0.00' })}
+          <div class="actions"><button type="submit" class="btn btn-accent">Add</button></div>
+        </form>` });
+    } catch (e) { toast(errMsg(e), 'error'); }
+  },
+};
+
+Changes['afee-pick'] = (el) => {
+  const t = Assign.types[el.value];
+  const lab = document.querySelector('label[for=f-price]');
+  if (lab) lab.textContent = 'Price' + (t ? ' (' + Assign.unit(t) + ')' : '') + ' *';
+};
+Submits['afee-add'] = async (form, data, btn) => {
+  Modal.hideError();
+  if (!data.feeId) { Modal.error('Select a fee.'); return; }
+  const { kind, ownerId } = Assign.pending;
+  const c = Assign.ctx[kind];
+  try {
+    await busy(btn, () => api(c.api.add, { [c.ownerKey]: ownerId, feeId: data.feeId, price: data.price }));
+    Modal.close();
+    toast('Fee added');
+    c.reload();
+  } catch (e) { Modal.error(errMsg(e)); }
+};
+
+/* ----- Edición del precio en la propia fila ----- */
+function focusPriceInput() {
+  const i = document.querySelector('.inline-price');
+  if (i) { i.focus(); i.select(); }
+}
+async function saveInlinePrice(kind, id) {
+  const input = document.querySelector('.inline-price[data-id="' + id + '"]');
+  if (!input) return;
+  try {
+    await api(Assign.ctx[kind].api.setPrice, { id, price: input.value });
+    Assign.editing = null;
+    toast('Price updated');
+    Assign.ctx[kind].reload();
+  } catch (e) { toast(errMsg(e), 'error'); input.focus(); }
+}
+Actions['afee-edit'] = (el) => { Assign.editing = el.dataset.kind + ':' + el.dataset.id; Assign.ctx[el.dataset.kind].render(); focusPriceInput(); };
+Actions['afee-cancel'] = (el) => { Assign.editing = null; Assign.ctx[el.dataset.kind].render(); };
+Actions['afee-save'] = (el) => saveInlinePrice(el.dataset.kind, el.dataset.id);
+Actions['afee-del'] = async (el) => {
+  const kind = el.dataset.kind;
+  const name = (el.getAttribute('aria-label') || '').replace(/^Remove /, '');
+  const where = kind === 'employee' ? 'this employee' : 'this role';
+  if (!(await confirmDialog('Remove fee', 'Remove "' + name + '" from ' + where + '? The fee stays in the catalog.', 'Remove', true))) return;
+  try { await api(Assign.ctx[kind].api.remove, { id: el.dataset.id }); toast('Fee removed'); Assign.ctx[kind].reload(); }
+  catch (e) { toast(errMsg(e), 'error'); }
+};
+document.addEventListener('keydown', (e) => {
+  const i = e.target.closest && e.target.closest('.inline-price');
+  if (!i) return;
+  if (e.key === 'Enter') { e.preventDefault(); saveInlinePrice(i.dataset.kind, i.dataset.id); }
+  else if (e.key === 'Escape') { e.preventDefault(); Assign.editing = null; Assign.ctx[i.dataset.kind].render(); }
+});
+</script>

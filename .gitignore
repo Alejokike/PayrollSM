@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+
+# clasp: identifica el proyecto Apps Script de cada entorno, no se versiona
+.clasp.json
+.clasprc.json
+
+# Nunca versionar datos ni credenciales
+.env
+*.csv
+*.xlsx

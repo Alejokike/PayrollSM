@@ -1,0 +1,149 @@
+<script>
+/* ===== Pantalla Fees: catálogo de tarifas (solo el concepto; el precio se fija al asignarla) =====
+ * El código (F-001) y la fecha de creación los genera el servidor. */
+const FeeCat = {
+  search: '', view: 'table', page: 1, pageSize: 10, data: null, req: 0,
+  sizes: { table: 10, cards: 12 },
+  types: [{ value: 'fixed', label: 'Fixed' }, { value: 'hourly', label: 'Hourly' }],
+
+  async load() {
+    const req = ++FeeCat.req;
+    try {
+      const r = await api('fees.list', { search: FeeCat.search, page: FeeCat.page, pageSize: FeeCat.pageSize });
+      if (req !== FeeCat.req) return;
+      FeeCat.data = r;
+      FeeCat.render();
+    } catch (e) { toast(errMsg(e), 'error'); }
+  },
+
+  render() {
+    const box = document.getElementById('fc-table');
+    if (!box) return;
+    const d = FeeCat.data;
+    if (!d) { box.innerHTML = '<p class="muted">Loading…</p>'; return; }
+    const from = d.total ? (d.page - 1) * d.pageSize + 1 : 0;
+    const to = Math.min(d.total, d.page * d.pageSize);
+    const last = Math.max(1, Math.ceil(d.total / d.pageSize));
+    const pg = (act, name, ic, off) => html`<button type="button" class="icon-btn" data-action="fc-page" data-id="${act}" aria-label="${name}"${off ? raw(' disabled') : raw('')}>${icon(ic)}</button>`;
+    const body = FeeCat.view === 'cards' ? FeeCat.cards(d) : FeeCat.table(d);
+    box.innerHTML = html`${body}<div class="pager"><span>${from} - ${to} of ${d.total}</span>
+      <span>${pg('first', 'First page', 'first', d.page <= 1)}${pg('prev', 'Previous page', 'left', d.page <= 1)}${pg('next', 'Next page', 'right', d.page >= last)}${pg('last', 'Last page', 'last', d.page >= last)}</span></div>`.s;
+  },
+
+  table(d) {
+    return html`<div class="table-wrap"><table class="grid">
+      <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>${d.items.length ? d.items.map((f) => html`<tr${f.status === 'inactive' ? raw(' class="is-off"') : raw('')}>
+        <td>${f.code}</td>
+        <td><button type="button" class="link-btn" data-action="fc-details" data-id="${f.id}">${f.name}</button></td>
+        <td>${cap(f.type)}</td><td>${fmtDate(f.createdAt)}</td><td>${cap(f.status)}</td>
+        <td class="ops"><button type="button" class="icon-btn" data-action="fc-edit" data-id="${f.id}" aria-label="Edit ${f.name}">${icon('edit')}</button></td></tr>`)
+        : html`<tr><td colspan="6" class="empty">No fees found.</td></tr>`}</tbody></table></div>`;
+  },
+
+  cards(d) {
+    if (!d.items.length) return html`<div class="empty">No fees found.</div>`;
+    return html`<ul class="cards">${d.items.map((f) => html`
+      <li class="cus-card${f.status === 'inactive' ? ' is-off' : ''}">
+        <div class="cus-card-top">
+          <span class="avatar">${icon('tag')}</span>
+          <button type="button" class="cus-card-title" data-action="fc-details" data-id="${f.id}"><b class="truncate">${f.name}</b><span>${f.code} · ${cap(f.type)}</span></button>
+          <button type="button" class="icon-btn" data-action="fc-edit" data-id="${f.id}" aria-label="Edit ${f.name}">${icon('edit')}</button>
+        </div>
+        <p>${f.description || 'No description'}</p>
+        <div class="cus-card-foot"><span class="small muted">Created ${fmtDate(f.createdAt)}</span><span class="badge${f.status === 'inactive' ? ' is-inactive' : ''}">${cap(f.status)}</span></div>
+      </li>`)}</ul>`;
+  },
+};
+
+Pages['/fees'] = {
+  title: 'Fees',
+  mount(el) {
+    FeeCat.search = ''; FeeCat.page = 1; FeeCat.data = null; FeeCat.view = 'table'; FeeCat.pageSize = FeeCat.sizes.table;
+    el.innerHTML = html`
+      <div class="page-head"><h1 class="page-title">Fees</h1><button type="button" class="btn btn-accent" data-action="fc-create">Create</button></div>
+      <div class="toolbar">
+        <div><label class="lbl" for="fc-search">Search</label>
+          <div class="search"><input id="fc-search" class="input" type="search" placeholder="Search..." data-input="fc-search" autocomplete="off">${icon('search')}</div></div>
+        <div class="status-sel"><label class="lbl" for="fc-view">Change view</label>
+          <select id="fc-view" class="input" data-change="fc-view"><option value="table">Table</option><option value="cards">Cards</option></select></div>
+      </div>
+      <div id="fc-table"></div>`.s;
+    FeeCat.render();
+    FeeCat.load();
+  },
+};
+
+Inputs['fc-search'] = (el) => { FeeCat.search = el.value; FeeCat.page = 1; FeeCat.load(); };
+Changes['fc-view'] = (el) => {
+  FeeCat.view = el.value === 'cards' ? 'cards' : 'table';
+  FeeCat.pageSize = FeeCat.sizes[FeeCat.view];
+  FeeCat.page = 1; FeeCat.data = null;
+  FeeCat.render();
+  FeeCat.load();
+};
+Actions['fc-page'] = (el) => {
+  const d = FeeCat.data; if (!d) return;
+  const last = Math.max(1, Math.ceil(d.total / d.pageSize));
+  const m = { first: 1, prev: d.page - 1, next: d.page + 1, last: last }[el.dataset.id];
+  FeeCat.page = Math.min(last, Math.max(1, m));
+  FeeCat.load();
+};
+
+/* ----- Crear / editar ----- */
+async function openFeeCatalogForm(id) {
+  try {
+    const cur = id ? await api('fees.get', { id }) : null;
+    Modal.open({ title: cur ? 'Edit Fee' : 'Add Fee', body: html`
+      <form data-submit="fc-form" class="stack" novalidate>
+        <input type="hidden" name="id" value="${cur ? cur.id : ''}">
+        ${field('Name', 'name', cur && cur.name, { required: true, max: 150, placeholder: 'Insert a name' })}
+        ${selectField('Type', 'type', FeeCat.types, cur ? cur.type : 'fixed')}
+        ${field('Description', 'description', cur && cur.description, { textarea: true, max: 500, placeholder: 'Insert a description...' })}
+        <div class="actions"><button type="submit" class="btn btn-accent">${cur ? 'Save' : 'Create'}</button></div>
+      </form>` });
+  } catch (e) { toast(errMsg(e), 'error'); }
+}
+Submits['fc-form'] = async (form, data, btn) => {
+  Modal.hideError();
+  try {
+    await busy(btn, () => (data.id ? api('fees.update', data) : api('fees.create', data)));
+    Modal.close();
+    toast(data.id ? 'Fee updated' : 'Fee created');
+    FeeCat.load();
+  } catch (e) { Modal.error(errMsg(e)); }
+};
+Actions['fc-create'] = () => openFeeCatalogForm(null);
+Actions['fc-edit'] = (el) => openFeeCatalogForm(el.dataset.id);
+
+/* ----- Detalle e inactivar ----- */
+Actions['fc-details'] = async (el) => {
+  try {
+    const f = await api('fees.get', { id: el.dataset.id });
+    const row = (k, v) => html`<dt>${k}</dt><dd style="white-space:pre-line">${v || '-'}</dd>`;
+    Modal.open({ title: 'Details', body: html`
+      <dl class="detail-list" style="margin:0">
+        ${row('Name', f.name)}${row('Description', f.description)}${row('Type', cap(f.type))}
+        <div class="detail-meta"><div><dt>Created at</dt><dd>${fmtDate(f.createdAt)}</dd></div><div><dt>Status</dt><dd>${cap(f.status)}</dd></div></div>
+      </dl>
+      <div class="actions actions-split">
+        <button type="button" class="btn ${f.status === 'active' ? 'btn-danger' : 'btn-brand'}" data-action="fc-toggle" data-id="${f.id}">${f.status === 'active' ? 'Inactivate' : 'Activate'}</button>
+        <button type="button" class="btn btn-accent" data-action="fc-edit" data-id="${f.id}">Edit</button>
+      </div>` });
+  } catch (e) { toast(errMsg(e), 'error'); }
+};
+Actions['fc-toggle'] = async (el) => {
+  try {
+    const f = await api('fees.get', { id: el.dataset.id });
+    const to = f.status === 'active' ? 'inactive' : 'active';
+    const label = to === 'inactive' ? 'Inactivate' : 'Activate';
+    const msg = to === 'inactive'
+      ? 'Inactivate "' + f.name + '"? It will be hidden from every employee and role that has it. Nothing is deleted, and it comes back if you activate it again.'
+      : 'Activate "' + f.name + '"?';
+    if (!(await confirmDialog(label + ' fee', msg, label, to === 'inactive'))) return;
+    await api('fees.setStatus', { id: f.id, status: to });
+    toast('Fee ' + (to === 'inactive' ? 'inactivated' : 'activated'));
+    FeeCat.load();
+  } catch (e) { toast(errMsg(e), 'error'); }
+};
+</script>

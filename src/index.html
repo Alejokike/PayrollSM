@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Payroll</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <?!= include('styles') ?>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <?!= include('assets') ?>
+  <?!= include('icons') ?>
+  <?!= include('js_core') ?>
+  <?!= include('js_select') ?>
+  <?!= include('js_countries') ?>
+  <?!= include('js_assign') ?>
+  <?!= include('js_employees') ?>
+  <?!= include('js_departments') ?>
+  <?!= include('js_customers') ?>
+  <?!= include('js_fees') ?>
+  <script>App.start();</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "payroll-sm",
+  "private": true,
+  "description": "Apps Script web app: registro de horas y pagos",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "preview": "node tools/preview.js",
+    "assets": "node tools/embed-assets.js",
+    "icons": "node tools/build-icons.js",
+    "tokens": "node tools/build-tokens.js"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1",
+    "heroicons": "^2.2.0",
+    "jsdom": "^26.0.0"
+  }
+}

@@ -1,0 +1,340 @@
+<script>
+/* ===== Utilidades base: escape seguro, llamadas al servidor, modal, toasts, eventos, router ===== */
+
+// html`...` escapa todo valor interpolado salvo los marcados con raw() o devueltos por otro html``.
+class Raw { constructor(s) { this.s = s; } toString() { return this.s; } }
+const raw = (s) => new Raw(String(s));
+function esc(v) {
+  return String(v === null || v === undefined ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function html(strings, ...vals) {
+  let out = '';
+  strings.forEach((s, i) => {
+    out += s;
+    if (i < vals.length) {
+      const v = vals[i];
+      const one = (x) => (x instanceof Raw ? x.s : esc(x));
+      out += Array.isArray(v) ? v.map(one).join('') : one(v);
+    }
+  });
+  return new Raw(out);
+}
+
+/** Llama a la única función de servidor. Resuelve con data o rechaza con {code,message}. */
+function api(method, payload) {
+  return new Promise((resolve, reject) => {
+    google.script.run
+      .withSuccessHandler((r) => (r && r.ok ? resolve(r.data) : reject((r && r.error) || { code: 'INTERNAL', message: 'Unexpected response.' })))
+      .withFailureHandler((err) => {
+        // El detalle real (p. ej. error de autorización o de serialización) queda en la consola para diagnosticar.
+        console.error('google.script.run failed:', method, err);
+        const detail = String((err && err.message) || err || '').slice(0, 140);
+        reject({ code: 'NETWORK', message: 'Could not reach the server. Please try again.' + (detail ? ' (' + detail + ')' : '') });
+      })
+      .api(method, payload || {});
+  });
+}
+
+function icon(name, size) {
+  const s = size || 20;
+  return raw('<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + ICONS[name] + '</svg>');
+}
+
+const fmtDate = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.slice(5, 7) + ' - ' + iso.slice(8, 10) + ' - ' + iso.slice(2, 4) : '');
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
+const errMsg = (e) => (e && e.message) || 'Something went wrong.';
+
+/** Menú de tres puntos. items: [{action, label, id}] */
+function kebab(label, items) {
+  return html`<div class="menu-wrap" data-menu-wrap>
+    <button type="button" class="icon-btn" data-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="${label}">${icon('dots')}</button>
+    <div class="menu hidden" data-menu role="menu">
+      ${items.map((i) => html`<button type="button" role="menuitem" data-action="${i.action}" data-id="${i.id}">${i.label}</button>`)}
+    </div></div>`;
+}
+
+/* ----- Formularios ----- */
+function field(label, name, value, opts) {
+  const o = opts || {};
+  const id = 'f-' + name;
+  const req = o.required ? raw(' required') : raw('');
+  const control = o.textarea
+    ? html`<textarea class="input" id="${id}" name="${name}"${req} maxlength="${o.max || 300}" placeholder="${o.placeholder || ''}">${value || ''}</textarea>`
+    : html`<input class="input" id="${id}" name="${name}" type="${o.type || 'text'}" value="${value ?? ''}"${req} maxlength="${o.max || 150}" placeholder="${o.placeholder || ''}" autocomplete="off"${o.inputmode ? raw(' inputmode="' + esc(o.inputmode) + '"') : raw('')}>`;
+  return html`<div><label class="lbl" for="${id}">${label}${o.required ? ' *' : ''}</label>${control}</div>`;
+}
+function selectField(label, name, options, selected, opts) {
+  const o = opts || {};
+  const id = 'f-' + name;
+  return html`<div><label class="lbl" for="${id}">${label}${o.required ? ' *' : ''}</label>
+    <select class="input" id="${id}" name="${name}"${o.required ? raw(' required') : raw('')}${o.change ? raw(' data-change="' + esc(o.change) + '"') : raw('')}>
+      ${options.map((op) => html`<option value="${op.value}"${String(op.value) === String(selected ?? '') ? raw(' selected') : raw('')}>${op.label}</option>`)}
+    </select></div>`;
+}
+
+/* ----- Modal accesible ----- */
+const Modal = (() => {
+  let opener = null;
+  const root = () => document.getElementById('modal-root');
+  function open(opts) {
+    opener = document.activeElement;
+    root().innerHTML = html`
+      <div class="overlay" data-modal-overlay>
+        <div class="dialog${opts.wide ? ' is-wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="dialog-head">
+            <h2 id="modal-title" class="modal-title">${opts.title}</h2>
+            <button type="button" class="icon-btn" data-action="modal-close" aria-label="Close">${icon('close')}</button>
+          </div>
+          <div id="modal-error" role="alert" class="alert hidden"></div>
+          <div id="modal-body">${opts.body}</div>
+        </div>
+      </div>`.s;
+    focusFirst();
+  }
+  function focusFirst() {
+    const d = root().querySelector('[role=dialog]');
+    if (!d) return;
+    const f = d.querySelector('#modal-body input, #modal-body select, #modal-body textarea, #modal-body button');
+    (f || d.querySelector('button')).focus();
+  }
+  function setBody(body) { document.getElementById('modal-body').innerHTML = body.s; hideError(); focusFirst(); }
+  function close() {
+    root().innerHTML = '';
+    if (opener && document.contains(opener)) opener.focus();
+    opener = null;
+  }
+  function isOpen() { return !!root().firstElementChild; }
+  function error(msg) { const e = document.getElementById('modal-error'); if (e) { e.textContent = msg; e.classList.remove('hidden'); } }
+  function hideError() { const e = document.getElementById('modal-error'); if (e) e.classList.add('hidden'); }
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      const items = [...root().querySelectorAll('[role=dialog] button, [role=dialog] input, [role=dialog] select, [role=dialog] textarea')].filter((x) => !x.disabled && x.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  document.addEventListener('mousedown', (e) => { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-modal-overlay')) close(); });
+  return { open, close, setBody, error, hideError, isOpen };
+})();
+
+/** Diálogo de confirmación. Devuelve promesa<boolean>. */
+function confirmDialog(title, message, confirmLabel, danger) {
+  return new Promise((resolve) => {
+    Modal.open({ title, body: html`
+      <p>${message}</p>
+      <div class="actions">
+        <button type="button" class="btn btn-brand" data-action="confirm-no">Cancel</button>
+        <button type="button" class="btn ${danger ? 'btn-danger' : 'btn-accent'}" data-action="confirm-yes">${confirmLabel}</button>
+      </div>` });
+    confirmDialog._resolve = (v) => { Modal.close(); resolve(v); };
+  });
+}
+
+function toast(msg, kind) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (kind === 'error' ? ' is-error' : '');
+  el.textContent = msg;
+  document.getElementById('toast-root').appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+/** Deshabilita un botón mientras corre una operación. */
+async function busy(btn, fn) {
+  if (btn) btn.disabled = true;
+  try { return await fn(); } finally { if (btn) btn.disabled = false; }
+}
+
+/* ----- Eventos delegados: data-action / data-submit / data-input / data-change ----- */
+const Actions = {};
+const Submits = {};
+const Inputs = {};
+const Changes = {};
+const timers = {};
+
+/** Actualiza la pestaña que oculta/muestra la lista lateral: el triángulo se voltea y el estado se anuncia. */
+function setCollapseTab(btn, collapsed, what) {
+  if (!btn) return;
+  btn.setAttribute('aria-expanded', String(!collapsed));
+  btn.setAttribute('aria-label', (collapsed ? 'Show ' : 'Hide ') + what + ' list');
+  btn.querySelector('svg').style.transform = collapsed ? 'scaleX(-1)' : '';
+}
+
+/** El menú usa position: fixed para no quedar recortado por tablas con scroll; se abre hacia arriba si no cabe. */
+function placeMenu(menu, btn) {
+  const r = btn.getBoundingClientRect();
+  const h = menu.offsetHeight;
+  const below = window.innerHeight - r.bottom;
+  menu.style.top = (below >= h + 8 || r.top < h + 8 ? r.bottom + 2 : r.top - h - 2) + 'px';
+  menu.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+  menu.style.left = 'auto';
+}
+function closeMenus() {
+  document.querySelectorAll('[data-menu-wrap] [data-menu]').forEach((m) => m.classList.add('hidden'));
+  document.querySelectorAll('[data-menu-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+}
+window.addEventListener('scroll', closeMenus, true);
+window.addEventListener('resize', closeMenus);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
+
+/* Enlaces internos (#/ruta). La app corre dentro de un iframe de Apps Script: dejar que el navegador siga
+ * el enlace puede navegar la ventana superior a la URL interna del iframe y dejarla en blanco.
+ * Se cambia la ruta por código y no se deja navegar. */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#/"]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const to = a.getAttribute('href');
+  if (location.hash === to) App.route(); else location.hash = to;
+});
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-menu-toggle]');
+  const wrap = t && t.closest('[data-menu-wrap]');
+  document.querySelectorAll('[data-menu-wrap] [data-menu]').forEach((m) => { if (!wrap || !wrap.contains(m)) m.classList.add('hidden'); });
+  if (wrap) {
+    const m = wrap.querySelector('[data-menu]');
+    m.classList.toggle('hidden');
+    t.setAttribute('aria-expanded', String(!m.classList.contains('hidden')));
+    if (!m.classList.contains('hidden')) placeMenu(m, t);
+  }
+  const el = e.target.closest('[data-action]');
+  if (!el || el.disabled) return;
+  const fn = Actions[el.dataset.action];
+  if (fn) fn(el, e);
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest('form[data-submit]');
+  if (!f) return;
+  e.preventDefault();
+  const fn = Submits[f.dataset.submit];
+  if (fn) fn(f, Object.fromEntries(new FormData(f)), e.submitter);
+});
+document.addEventListener('input', (e) => {
+  const el = e.target.closest('[data-input]');
+  if (!el) return;
+  const key = el.dataset.input + (el.dataset.id || '');
+  clearTimeout(timers[key]);
+  timers[key] = setTimeout(() => Inputs[el.dataset.input](el), 250);
+});
+document.addEventListener('change', (e) => {
+  const el = e.target.closest('[data-change]');
+  if (el && Changes[el.dataset.change]) Changes[el.dataset.change](el);
+});
+Actions['modal-close'] = () => Modal.close();
+Actions['confirm-yes'] = () => confirmDialog._resolve(true);
+Actions['confirm-no'] = () => confirmDialog._resolve(false);
+Actions['nav-toggle'] = () => App.setNav(!App.navExpanded);
+Actions['nav-close'] = () => App.setNav(false);
+Actions['wf-toggle'] = (el) => {
+  const inSide = !!el.closest('.sidebar');
+  App.wfOpen = !App.wfOpen;
+  App.renderNav();
+  const f = document.querySelector((inSide ? '.sidebar' : '.topbar') + ' [data-action=wf-toggle]');
+  if (f) f.focus();
+};
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && App.navExpanded && !Modal.isOpen()) App.setNav(false); });
+
+/* ----- Layout y router ----- */
+const NAV = [
+  { label: 'Work Force', children: [{ path: '/employees', label: 'Employees' }, { path: '/departments', label: 'Departments' }, { path: '/fees', label: 'Fees' }] },
+  { path: '/customers', label: 'Customers' },
+];
+const Pages = {};
+
+const App = {
+  me: null,
+  navExpanded: false,
+  wfOpen: false,
+  path: '',
+  /** El navbar expandido se superpone al contenido (como un modal) y no se recuerda entre páginas. */
+  setNav(open) {
+    App.navExpanded = open;
+    const shell = document.querySelector('.shell');
+    if (!shell) return;
+    shell.classList.toggle('is-expanded', open);
+    document.querySelectorAll('[data-action=nav-toggle]').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    const target = open ? document.querySelector('.sidebar .nav-link') : document.querySelector('.topbar .nav-toggle');
+    if (target) target.focus();
+  },
+  async start() {
+    const app = document.getElementById('app');
+    app.innerHTML = '<p class="main muted">Loading…</p>';
+    try {
+      App.me = await api('me');
+    } catch (err) {
+      app.innerHTML = html`<main class="main"><h1 class="page-title">Unavailable</h1><p class="muted">${err.message}</p></main>`.s;
+      return;
+    }
+    window.addEventListener('hashchange', App.route);
+    App.route();
+  },
+  route() {
+    let path = (location.hash || '').replace(/^#/, '') || '/employees';
+    if (!Pages[path]) path = '/employees';
+    Modal.close();
+    App.navExpanded = false;
+    App.path = path;
+    if (NAV.some((n) => n.children && n.children.some((c) => c.path === path))) App.wfOpen = true;
+    document.getElementById('app').innerHTML = App.layout(path).s;
+    document.title = 'Payroll · ' + Pages[path].title;
+    Pages[path].mount(document.getElementById('main'));
+  },
+  link(item, path, child) {
+    const active = item.path === path;
+    return html`<a href="#${item.path}" class="nav-link${child ? ' nav-child' : ''}${active ? ' is-active' : ''}"${active ? raw(' aria-current="page"') : raw('')}>${item.label}</a>`;
+  },
+  /** Contenido del navbar. "Work Force" es un desplegable: en la barra superior despliega en línea; en el panel, debajo. */
+  navItems(path, side) {
+    return NAV.map((n) => {
+      if (!n.children) return App.link(n, path);
+      const open = App.wfOpen;
+      const chevron = side ? (open ? 'down' : 'right') : (open ? 'right' : 'down');
+      return html`<button type="button" class="nav-link nav-parent" data-action="wf-toggle" aria-expanded="${open}">${n.label}${icon(chevron, 18)}</button>
+        ${open ? (side ? html`<div class="nav-sub">${n.children.map((c) => App.link(c, path, true))}</div>` : n.children.map((c) => App.link(c, path, true))) : ''}`;
+    });
+  },
+  renderNav() {
+    document.getElementById('nav-top').innerHTML = html`${App.navItems(App.path, false)}`.s;
+    document.getElementById('nav-side').innerHTML = html`${App.navItems(App.path, true)}`.s;
+  },
+  layout(path) {
+    return html`
+      <div class="shell">
+        <header class="topbar">
+          ${App.toggleButton()}
+          <nav id="nav-top" aria-label="Main">${App.navItems(path, false)}</nav>
+          <span class="avatar is-accent" title="${App.me.name}">${icon('user')}</span>
+        </header>
+        <div class="nav-backdrop" data-action="nav-close"></div>
+        <aside class="sidebar" aria-label="Navigation">
+          <div class="sidebar-top">${App.brand()}${App.toggleButton(true)}</div>
+          <nav id="nav-side" aria-label="Main">${App.navItems(path, true)}</nav>
+          ${App.userChip()}
+        </aside>
+        <main id="main" class="main" tabindex="-1"></main>
+      </div>`;
+  },
+  /** Abre el navbar desde la barra superior (navOpen) o lo cierra desde el panel (navClose). */
+  toggleButton(closing) {
+    return html`<button type="button" class="nav-toggle" data-action="nav-toggle" aria-label="${closing ? 'Close navigation' : 'Open navigation'}" aria-expanded="${App.navExpanded}">${icon(closing ? 'navClose' : 'navOpen')}</button>`;
+  },
+  /** Logo: si existe ASSETS.logo (src/assets.html) se muestra; si no, el texto de marca. */
+  brand() {
+    return typeof ASSETS !== 'undefined' && ASSETS.logo
+      ? html`<img class="brand-logo" src="${ASSETS.logo}" alt="Super Marketing">`
+      : html`<div class="brand-mark">SUPER<br>MARKETING</div>`;
+  },
+  userChip() {
+    return html`<div class="user-chip"><div class="user-pill">
+      <span class="avatar is-accent">${icon('user')}</span>
+      <span class="grow truncate"><b class="truncate">${App.me.name}</b><span class="role">${App.me.accessRole === 'admin' ? 'Administrator' : 'Worker'}</span></span>
+    </div></div>`;
+  },
+};
+</script>

@@ -1,0 +1,5032 @@
+{
+  "color": {
+    "black": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "slate": {
+      "50": {
+        "$type": "color",
+        "$value": "#f8fafc"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f1f5f9"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e2e8f0"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#cad5e2"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#90a1b9"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#62748e"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#45556c"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#314158"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#1d293d"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0f172b"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#020618"
+      }
+    },
+    "gray": {
+      "50": {
+        "$type": "color",
+        "$value": "#f9fafb"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f3f4f6"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e5e7eb"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d1d5dc"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#99a1af"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#6a7282"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#4a5565"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#364153"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#1e2939"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#101828"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#030712"
+      }
+    },
+    "zinc": {
+      "50": {
+        "$type": "color",
+        "$value": "#fafafa"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f4f4f5"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e4e4e7"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d4d4d8"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#9f9fa9"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#71717b"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#52525c"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#3f3f46"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#27272a"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#18181b"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#09090b"
+      }
+    },
+    "neutral": {
+      "50": {
+        "$type": "color",
+        "$value": "#fafafa"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f5f5f5"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e5e5e5"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d4d4d4"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#a1a1a1"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#737373"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#525252"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#404040"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#262626"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#171717"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0a0a0a"
+      }
+    },
+    "stone": {
+      "50": {
+        "$type": "color",
+        "$value": "#fafaf9"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f5f5f4"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e7e5e4"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d6d3d1"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#a6a09b"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#79716b"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#57534d"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#44403b"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#292524"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1c1917"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0c0a09"
+      }
+    },
+    "mauve": {
+      "50": {
+        "$type": "color",
+        "$value": "#fafafa"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f3f1f3"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e7e4e7"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d7d0d7"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#a89ea9"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#79697b"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#594c5b"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#463947"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2a212c"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1d161e"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0c090c"
+      }
+    },
+    "olive": {
+      "50": {
+        "$type": "color",
+        "$value": "#fbfbf9"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f4f4f0"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e8e8e3"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d8d8d0"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#abab9c"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#7c7c67"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#5b5b4b"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#474739"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2b2b22"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1d1d16"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0c0c09"
+      }
+    },
+    "mist": {
+      "50": {
+        "$type": "color",
+        "$value": "#f9fbfb"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f1f3f3"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e3e7e8"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d0d6d8"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#9ca8ab"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#67787c"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#4b585b"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#394447"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#22292b"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#161b1d"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#090b0c"
+      }
+    },
+    "taupe": {
+      "50": {
+        "$type": "color",
+        "$value": "#fbfaf9"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f3f1f1"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e8e4e3"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d8d2d0"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#aba09c"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#7c6d67"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#5b4f4b"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#473c39"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2b2422"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1d1816"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#0c0a09"
+      }
+    },
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": "#fef2f2"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffe2e2"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffc9c9"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffa2a2"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff6467"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#fb2c36"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#e7000b"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#c10007"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#9f0712"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#82181a"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#460809"
+      }
+    },
+    "orange": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff7ed"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffedd4"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffd6a8"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffb86a"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff8904"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ff6900"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#f54a00"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#ca3500"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#9f2d00"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#7e2a0c"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#441306"
+      }
+    },
+    "amber": {
+      "50": {
+        "$type": "color",
+        "$value": "#fffbeb"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fef3c6"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#fee685"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffd230"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ffba00"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#fd9a00"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#e17100"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#bb4d00"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#973c00"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#7b3306"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#461901"
+      }
+    },
+    "yellow": {
+      "50": {
+        "$type": "color",
+        "$value": "#fefce8"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fef9c2"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#fff085"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffdf20"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#fcc800"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#efb100"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#d08700"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#a65f00"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#894b00"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#733e0a"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#432004"
+      }
+    },
+    "lime": {
+      "50": {
+        "$type": "color",
+        "$value": "#f7fee7"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ecfcca"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#d8f999"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#bbf451"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#9ae600"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#7ccf00"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#5ea500"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#497d00"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#3d6300"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#35530e"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#192e03"
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": "#f0fdf4"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#dcfce7"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#b9f8cf"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#7bf1a8"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#05df72"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00c951"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#00a63e"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#008236"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#016630"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0d542b"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#052e16"
+      }
+    },
+    "emerald": {
+      "50": {
+        "$type": "color",
+        "$value": "#ecfdf5"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#d0fae5"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#a4f4cf"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#5ee9b5"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#00d492"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00bc7d"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#009966"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#007a55"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#006045"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#004f3b"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#002c22"
+      }
+    },
+    "teal": {
+      "50": {
+        "$type": "color",
+        "$value": "#f0fdfa"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#cbfbf1"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#96f7e4"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#46ecd5"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#00d5be"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00bba7"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#009689"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#00786f"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#005f5a"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0b4f4a"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#022f2e"
+      }
+    },
+    "cyan": {
+      "50": {
+        "$type": "color",
+        "$value": "#ecfeff"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#cefafe"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#a2f4fd"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#53eafd"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#00d3f2"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00b8db"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#0092b8"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#007595"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#005f78"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#104e64"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#053345"
+      }
+    },
+    "sky": {
+      "50": {
+        "$type": "color",
+        "$value": "#f0f9ff"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#dff2fe"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#b8e6fe"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#74d4ff"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#00bcff"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00a6f4"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#0084d1"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#0069a8"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#00598a"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#024a70"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#052f4a"
+      }
+    },
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": "#eff6ff"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#dbeafe"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#bedbff"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#8ec5ff"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#51a2ff"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#2b7fff"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#155dfc"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#1447e6"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#193cb8"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1c398e"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#162456"
+      }
+    },
+    "indigo": {
+      "50": {
+        "$type": "color",
+        "$value": "#eef2ff"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#e0e7ff"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#c6d2ff"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#a3b3ff"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#7c86ff"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#615fff"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#4f39f6"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#432dd7"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#372aac"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#312c85"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#1e1a4d"
+      }
+    },
+    "violet": {
+      "50": {
+        "$type": "color",
+        "$value": "#f5f3ff"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ede9fe"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ddd6ff"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#c4b4ff"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#a684ff"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#8e51ff"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#7f22fe"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#7008e7"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#5d0ec0"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#4d179a"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#2f0d68"
+      }
+    },
+    "purple": {
+      "50": {
+        "$type": "color",
+        "$value": "#faf5ff"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f3e8ff"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e9d4ff"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#dab2ff"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#c27aff"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ad46ff"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#9810fa"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#8200db"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#6e11b0"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#59168b"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#3c0366"
+      }
+    },
+    "fuchsia": {
+      "50": {
+        "$type": "color",
+        "$value": "#fdf4ff"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fae8ff"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#f6cfff"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#f4a8ff"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ed6bff"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#e12afb"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#c800de"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#a800b7"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#8a0194"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#721378"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#4b004f"
+      }
+    },
+    "pink": {
+      "50": {
+        "$type": "color",
+        "$value": "#fdf2f8"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fce7f3"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#fccee8"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#fda5d5"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#fb64b6"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#f6339a"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#e60076"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#c6005c"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#a3004c"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#861043"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#510424"
+      }
+    },
+    "rose": {
+      "50": {
+        "$type": "color",
+        "$value": "#fff1f2"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffe4e6"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffccd3"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffa1ad"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff637e"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ff2056"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#ec003f"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#c70036"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#a50036"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#8b0836"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#4d0218"
+      }
+    },
+    "transparent": {
+      "$type": "color",
+      "$value": "#ffffff00"
+    }
+  },
+  "font": {
+    "family": {
+      "sans": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        "$type": "text",
+        "$value": "Inter"
+      },
+      "serif": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        "$type": "text",
+        "$value": "Georgia"
+      },
+      "mono": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_FAMILY"
+          ]
+        },
+        "$type": "text",
+        "$value": "Menlo"
+      }
+    },
+    "style": {
+      "italic": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_STYLE"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "italic"
+      },
+      "not-italic": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_STYLE"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "normal"
+      }
+    },
+    "size": {
+      "xs": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 12
+      },
+      "sm": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 14
+      },
+      "base": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 16
+      },
+      "lg": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 18
+      },
+      "xl": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 20
+      },
+      "2xl": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 24
+      },
+      "3xl": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 30
+      },
+      "4xl": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 36
+      },
+      "5xl": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 48
+      },
+      "6xl": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 60
+      },
+      "7xl": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 72
+      },
+      "8xl": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 96
+      },
+      "9xl": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ]
+        },
+        "$type": "number",
+        "$value": 128
+      }
+    },
+    "weight": {
+      "thin": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "100"
+      },
+      "extralight": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "200"
+      },
+      "light": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "300"
+      },
+      "normal": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "400"
+      },
+      "medium": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "500"
+      },
+      "semibold": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "600"
+      },
+      "bold": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "700"
+      },
+      "extrabold": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "800"
+      },
+      "black": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ]
+        },
+        "$type": "fontWeights",
+        "$value": "900"
+      }
+    },
+    "tracking": {
+      "tighter": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LETTER_SPACING"
+          ]
+        },
+        "$type": "number",
+        "$value": -0.8
+      },
+      "tight": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LETTER_SPACING"
+          ]
+        },
+        "$type": "number",
+        "$value": -0.4
+      },
+      "normal": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LETTER_SPACING"
+          ]
+        },
+        "$type": "number",
+        "$value": 0
+      },
+      "wide": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LETTER_SPACING"
+          ]
+        },
+        "$type": "number",
+        "$value": 0.4
+      },
+      "wider": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LETTER_SPACING"
+          ]
+        },
+        "$type": "number",
+        "$value": 0.8
+      },
+      "widest": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LETTER_SPACING"
+          ]
+        },
+        "$type": "number",
+        "$value": 1.6
+      }
+    },
+    "leading": {
+      "3": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LINE_HEIGHT",
+            "LETTER_SPACING",
+            "PARAGRAPH_SPACING",
+            "PARAGRAPH_INDENT"
+          ]
+        },
+        "$type": "number",
+        "$value": 12
+      },
+      "4": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LINE_HEIGHT",
+            "LETTER_SPACING",
+            "PARAGRAPH_SPACING",
+            "PARAGRAPH_INDENT"
+          ]
+        },
+        "$type": "number",
+        "$value": 16
+      },
+      "5": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LINE_HEIGHT",
+            "LETTER_SPACING",
+            "PARAGRAPH_SPACING",
+            "PARAGRAPH_INDENT"
+          ]
+        },
+        "$type": "number",
+        "$value": 20
+      },
+      "6": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LINE_HEIGHT",
+            "LETTER_SPACING",
+            "PARAGRAPH_SPACING",
+            "PARAGRAPH_INDENT"
+          ]
+        },
+        "$type": "number",
+        "$value": 24
+      },
+      "7": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LINE_HEIGHT",
+            "LETTER_SPACING",
+            "PARAGRAPH_SPACING",
+            "PARAGRAPH_INDENT"
+          ]
+        },
+        "$type": "number",
+        "$value": 28
+      },
+      "8": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LINE_HEIGHT",
+            "LETTER_SPACING",
+            "PARAGRAPH_SPACING",
+            "PARAGRAPH_INDENT"
+          ]
+        },
+        "$type": "number",
+        "$value": 32
+      },
+      "9": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LINE_HEIGHT",
+            "LETTER_SPACING",
+            "PARAGRAPH_SPACING",
+            "PARAGRAPH_INDENT"
+          ]
+        },
+        "$type": "number",
+        "$value": 36
+      },
+      "10": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "LINE_HEIGHT",
+            "LETTER_SPACING",
+            "PARAGRAPH_SPACING",
+            "PARAGRAPH_INDENT"
+          ]
+        },
+        "$type": "number",
+        "$value": 40
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 0
+    },
+    "xs": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 2
+    },
+    "sm": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 4
+    },
+    "md": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 6
+    },
+    "lg": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 8
+    },
+    "xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 12
+    },
+    "2xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 16
+    },
+    "3xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 24
+    },
+    "4xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 32
+    },
+    "full": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ]
+      },
+      "$type": "number",
+      "$value": 9999
+    }
+  },
+  "border-width": {
+    "0": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_FLOAT"
+        ]
+      },
+      "$type": "number",
+      "$value": 0
+    },
+    "1": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_FLOAT"
+        ]
+      },
+      "$type": "number",
+      "$value": 1
+    },
+    "2": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_FLOAT"
+        ]
+      },
+      "$type": "number",
+      "$value": 2
+    },
+    "4": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_FLOAT"
+        ]
+      },
+      "$type": "number",
+      "$value": 4
+    },
+    "8": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "STROKE_FLOAT"
+        ]
+      },
+      "$type": "number",
+      "$value": 8
+    }
+  },
+  "opacity": {
+    "0": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 0
+    },
+    "5": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 5
+    },
+    "10": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 10
+    },
+    "15": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 15
+    },
+    "20": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 20
+    },
+    "25": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 25
+    },
+    "30": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 30
+    },
+    "35": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 35
+    },
+    "40": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 40
+    },
+    "45": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 45
+    },
+    "50": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 50
+    },
+    "55": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 55
+    },
+    "60": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 60
+    },
+    "65": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 65
+    },
+    "70": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 70
+    },
+    "75": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 75
+    },
+    "80": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 80
+    },
+    "85": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 85
+    },
+    "90": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 90
+    },
+    "95": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 95
+    },
+    "100": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 100
+    }
+  },
+  "blur": {
+    "none": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 0
+    },
+    "xs": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 4
+    },
+    "sm": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 8
+    },
+    "md": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 12
+    },
+    "lg": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 16
+    },
+    "xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 24
+    },
+    "2xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 40
+    },
+    "3xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "EFFECT_FLOAT",
+          "OPACITY"
+        ]
+      },
+      "$type": "number",
+      "$value": 64
+    }
+  },
+  "skew": {
+    "0": {
+      "$type": "number",
+      "$value": 0
+    },
+    "1": {
+      "$type": "number",
+      "$value": 1
+    },
+    "2": {
+      "$type": "number",
+      "$value": 2
+    },
+    "3": {
+      "$type": "number",
+      "$value": 3
+    },
+    "6": {
+      "$type": "number",
+      "$value": 6
+    },
+    "12": {
+      "$type": "number",
+      "$value": 12
+    }
+  },
+  "breakpoint": {
+    "sm": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 640
+    },
+    "md": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 768
+    },
+    "lg": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 1024
+    },
+    "xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 1280
+    },
+    "2xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 1536
+    }
+  },
+  "container": {
+    "0": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 0
+    },
+    "3xs": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 256
+    },
+    "2xs": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 288
+    },
+    "xs": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 320
+    },
+    "sm": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 384
+    },
+    "md": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 448
+    },
+    "lg": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 512
+    },
+    "xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 576
+    },
+    "2xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 672
+    },
+    "3xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 768
+    },
+    "4xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 896
+    },
+    "5xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 1024
+    },
+    "6xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 1152
+    },
+    "7xl": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      },
+      "$type": "number",
+      "$value": 1280
+    }
+  },
+  "spacing": {
+    "0": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 0
+    },
+    "1": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 4
+    },
+    "2": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 8
+    },
+    "3": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 12
+    },
+    "4": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 16
+    },
+    "5": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 20
+    },
+    "6": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 24
+    },
+    "7": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 28
+    },
+    "8": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 32
+    },
+    "9": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 36
+    },
+    "10": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 40
+    },
+    "11": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 44
+    },
+    "12": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 48
+    },
+    "14": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 56
+    },
+    "16": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 64
+    },
+    "20": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 80
+    },
+    "24": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 96
+    },
+    "28": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 112
+    },
+    "32": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 128
+    },
+    "36": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 144
+    },
+    "40": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 160
+    },
+    "44": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 176
+    },
+    "48": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 192
+    },
+    "52": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 208
+    },
+    "56": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 224
+    },
+    "60": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 240
+    },
+    "64": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 256
+    },
+    "72": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 288
+    },
+    "80": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 320
+    },
+    "96": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 384
+    },
+    "px": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 1
+    },
+    "0-5": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 2
+    },
+    "1-5": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 6
+    },
+    "2-5": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 10
+    },
+    "3-5": {
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT",
+          "GAP"
+        ]
+      },
+      "$type": "number",
+      "$value": 14
+    }
+  },
+  "shadow": {
+    "2xs": {
+      "$type": "boxShadow",
+      "$value": {
+        "color": "#0000000d",
+        "type": "dropShadow",
+        "x": 0,
+        "y": 1,
+        "blur": 0,
+        "spread": 0
+      }
+    },
+    "xs": {
+      "$type": "boxShadow",
+      "$value": {
+        "color": "#0000000d",
+        "type": "dropShadow",
+        "x": 0,
+        "y": 1,
+        "blur": 2,
+        "spread": 0
+      }
+    },
+    "sm": {
+      "$type": "boxShadow",
+      "$value": [
+        {
+          "color": "#0000001a",
+          "type": "dropShadow",
+          "x": 0,
+          "y": 1,
+          "blur": 3,
+          "spread": 0
+        },
+        {
+          "color": "#0000000f",
+          "type": "dropShadow",
+          "x": 0,
+          "y": 1,
+          "blur": 2,
+          "spread": 0
+        }
+      ]
+    },
+    "md": {
+      "$type": "boxShadow",
+      "$value": [
+        {
+          "color": "#0000001a",
+          "type": "dropShadow",
+          "x": 0,
+          "y": 4,
+          "blur": 6,
+          "spread": -1
+        },
+        {
+          "color": "#0000000f",
+          "type": "dropShadow",
+          "x": 0,
+          "y": 2,
+          "blur": 4,
+          "spread": -1
+        }
+      ]
+    },
+    "lg": {
+      "$type": "boxShadow",
+      "$value": [
+        {
+          "color": "#0000001a",
+          "type": "dropShadow",
+          "x": 0,
+          "y": 10,
+          "blur": 15,
+          "spread": -3
+        },
+        {
+          "color": "#0000000d",
+          "type": "dropShadow",
+          "x": 0,
+          "y": 4,
+          "blur": 6,
+          "spread": -2
+        }
+      ]
+    },
+    "xl": {
+      "$type": "boxShadow",
+      "$value": [
+        {
+          "color": "#0000001a",
+          "type": "dropShadow",
+          "x": 0,
+          "y": 20,
+          "blur": 25,
+          "spread": -5
+        },
+        {
+          "color": "#0000000a",
+          "type": "dropShadow",
+          "x": 0,
+          "y": 10,
+          "blur": 10,
+          "spread": -5
+        }
+      ]
+    },
+    "2xl": {
+      "$type": "boxShadow",
+      "$value": {
+        "color": "#00000040",
+        "type": "dropShadow",
+        "x": 0,
+        "y": 25,
+        "blur": 50,
+        "spread": -12
+      }
+    },
+    "none": {
+      "$type": "boxShadow",
+      "$value": {
+        "color": "#000000",
+        "type": "dropShadow",
+        "x": 0,
+        "y": 0,
+        "blur": 0,
+        "spread": 0
+      }
+    }
+  },
+  "inner-shadow": {
+    "2xs": {
+      "$type": "boxShadow",
+      "$value": {
+        "color": "#0000000d",
+        "type": "innerShadow",
+        "x": 0,
+        "y": 1,
+        "blur": 0,
+        "spread": 0
+      }
+    },
+    "xs": {
+      "$type": "boxShadow",
+      "$value": {
+        "color": "#0000000d",
+        "type": "innerShadow",
+        "x": 0,
+        "y": 1,
+        "blur": 1,
+        "spread": 0
+      }
+    },
+    "sm": {
+      "$type": "boxShadow",
+      "$value": {
+        "color": "#0000000d",
+        "type": "innerShadow",
+        "x": 0,
+        "y": 2,
+        "blur": 4,
+        "spread": 0
+      }
+    }
+  },
+  "fontFamilies": {
+    "inter": {
+      "$type": "fontFamilies",
+      "$value": "Inter"
+    }
+  },
+  "lineHeights": {
+    "0": {
+      "$type": "lineHeights",
+      "$value": 16
+    },
+    "1": {
+      "$type": "lineHeights",
+      "$value": 16
+    },
+    "2": {
+      "$type": "lineHeights",
+      "$value": 16
+    },
+    "3": {
+      "$type": "lineHeights",
+      "$value": 16
+    },
+    "4": {
+      "$type": "lineHeights",
+      "$value": 16
+    },
+    "5": {
+      "$type": "lineHeights",
+      "$value": 16
+    },
+    "6": {
+      "$type": "lineHeights",
+      "$value": 16
+    },
+    "7": {
+      "$type": "lineHeights",
+      "$value": 16
+    },
+    "8": {
+      "$type": "lineHeights",
+      "$value": 16
+    },
+    "9": {
+      "$type": "lineHeights",
+      "$value": 20
+    },
+    "10": {
+      "$type": "lineHeights",
+      "$value": 20
+    },
+    "11": {
+      "$type": "lineHeights",
+      "$value": 20
+    },
+    "12": {
+      "$type": "lineHeights",
+      "$value": 20
+    },
+    "13": {
+      "$type": "lineHeights",
+      "$value": 20
+    },
+    "14": {
+      "$type": "lineHeights",
+      "$value": 20
+    },
+    "15": {
+      "$type": "lineHeights",
+      "$value": 20
+    },
+    "16": {
+      "$type": "lineHeights",
+      "$value": 20
+    },
+    "17": {
+      "$type": "lineHeights",
+      "$value": 20
+    },
+    "18": {
+      "$type": "lineHeights",
+      "$value": 24
+    },
+    "19": {
+      "$type": "lineHeights",
+      "$value": 24
+    },
+    "20": {
+      "$type": "lineHeights",
+      "$value": 24
+    },
+    "21": {
+      "$type": "lineHeights",
+      "$value": 24
+    },
+    "22": {
+      "$type": "lineHeights",
+      "$value": 24
+    },
+    "23": {
+      "$type": "lineHeights",
+      "$value": 24
+    },
+    "24": {
+      "$type": "lineHeights",
+      "$value": 24
+    },
+    "25": {
+      "$type": "lineHeights",
+      "$value": 24
+    },
+    "26": {
+      "$type": "lineHeights",
+      "$value": 24
+    },
+    "27": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "28": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "29": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "30": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "31": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "32": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "33": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "34": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "35": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "36": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "37": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "38": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "39": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "40": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "41": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "42": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "43": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "44": {
+      "$type": "lineHeights",
+      "$value": 28
+    },
+    "45": {
+      "$type": "lineHeights",
+      "$value": 32
+    },
+    "46": {
+      "$type": "lineHeights",
+      "$value": 32
+    },
+    "47": {
+      "$type": "lineHeights",
+      "$value": 32
+    },
+    "48": {
+      "$type": "lineHeights",
+      "$value": 32
+    },
+    "49": {
+      "$type": "lineHeights",
+      "$value": 32
+    },
+    "50": {
+      "$type": "lineHeights",
+      "$value": 32
+    },
+    "51": {
+      "$type": "lineHeights",
+      "$value": 32
+    },
+    "52": {
+      "$type": "lineHeights",
+      "$value": 32
+    },
+    "53": {
+      "$type": "lineHeights",
+      "$value": 32
+    },
+    "54": {
+      "$type": "lineHeights",
+      "$value": 36
+    },
+    "55": {
+      "$type": "lineHeights",
+      "$value": 36
+    },
+    "56": {
+      "$type": "lineHeights",
+      "$value": 36
+    },
+    "57": {
+      "$type": "lineHeights",
+      "$value": 36
+    },
+    "58": {
+      "$type": "lineHeights",
+      "$value": 36
+    },
+    "59": {
+      "$type": "lineHeights",
+      "$value": 36
+    },
+    "60": {
+      "$type": "lineHeights",
+      "$value": 36
+    },
+    "61": {
+      "$type": "lineHeights",
+      "$value": 36
+    },
+    "62": {
+      "$type": "lineHeights",
+      "$value": 36
+    },
+    "63": {
+      "$type": "lineHeights",
+      "$value": 40
+    },
+    "64": {
+      "$type": "lineHeights",
+      "$value": 40
+    },
+    "65": {
+      "$type": "lineHeights",
+      "$value": 40
+    },
+    "66": {
+      "$type": "lineHeights",
+      "$value": 40
+    },
+    "67": {
+      "$type": "lineHeights",
+      "$value": 40
+    },
+    "68": {
+      "$type": "lineHeights",
+      "$value": 40
+    },
+    "69": {
+      "$type": "lineHeights",
+      "$value": 40
+    },
+    "70": {
+      "$type": "lineHeights",
+      "$value": 40
+    },
+    "71": {
+      "$type": "lineHeights",
+      "$value": 40
+    },
+    "72": {
+      "$type": "lineHeights",
+      "$value": 48
+    },
+    "73": {
+      "$type": "lineHeights",
+      "$value": 48
+    },
+    "74": {
+      "$type": "lineHeights",
+      "$value": 48
+    },
+    "75": {
+      "$type": "lineHeights",
+      "$value": 48
+    },
+    "76": {
+      "$type": "lineHeights",
+      "$value": 48
+    },
+    "77": {
+      "$type": "lineHeights",
+      "$value": 48
+    },
+    "78": {
+      "$type": "lineHeights",
+      "$value": 48
+    },
+    "79": {
+      "$type": "lineHeights",
+      "$value": 48
+    },
+    "80": {
+      "$type": "lineHeights",
+      "$value": 48
+    },
+    "81": {
+      "$type": "lineHeights",
+      "$value": 60
+    },
+    "82": {
+      "$type": "lineHeights",
+      "$value": 60
+    },
+    "83": {
+      "$type": "lineHeights",
+      "$value": 60
+    },
+    "84": {
+      "$type": "lineHeights",
+      "$value": 60
+    },
+    "85": {
+      "$type": "lineHeights",
+      "$value": 60
+    },
+    "86": {
+      "$type": "lineHeights",
+      "$value": 60
+    },
+    "87": {
+      "$type": "lineHeights",
+      "$value": 60
+    },
+    "88": {
+      "$type": "lineHeights",
+      "$value": 60
+    },
+    "89": {
+      "$type": "lineHeights",
+      "$value": 60
+    },
+    "90": {
+      "$type": "lineHeights",
+      "$value": 72
+    },
+    "91": {
+      "$type": "lineHeights",
+      "$value": 72
+    },
+    "92": {
+      "$type": "lineHeights",
+      "$value": 72
+    },
+    "93": {
+      "$type": "lineHeights",
+      "$value": 72
+    },
+    "94": {
+      "$type": "lineHeights",
+      "$value": 72
+    },
+    "95": {
+      "$type": "lineHeights",
+      "$value": 72
+    },
+    "96": {
+      "$type": "lineHeights",
+      "$value": 72
+    },
+    "97": {
+      "$type": "lineHeights",
+      "$value": 72
+    },
+    "98": {
+      "$type": "lineHeights",
+      "$value": 72
+    },
+    "99": {
+      "$type": "lineHeights",
+      "$value": 96
+    },
+    "100": {
+      "$type": "lineHeights",
+      "$value": 96
+    },
+    "101": {
+      "$type": "lineHeights",
+      "$value": 96
+    },
+    "102": {
+      "$type": "lineHeights",
+      "$value": 96
+    },
+    "103": {
+      "$type": "lineHeights",
+      "$value": 96
+    },
+    "104": {
+      "$type": "lineHeights",
+      "$value": 96
+    },
+    "105": {
+      "$type": "lineHeights",
+      "$value": 96
+    },
+    "106": {
+      "$type": "lineHeights",
+      "$value": 96
+    },
+    "107": {
+      "$type": "lineHeights",
+      "$value": 96
+    },
+    "108": {
+      "$type": "lineHeights",
+      "$value": 128
+    },
+    "109": {
+      "$type": "lineHeights",
+      "$value": 128
+    },
+    "110": {
+      "$type": "lineHeights",
+      "$value": 128
+    },
+    "111": {
+      "$type": "lineHeights",
+      "$value": 128
+    },
+    "112": {
+      "$type": "lineHeights",
+      "$value": 128
+    },
+    "113": {
+      "$type": "lineHeights",
+      "$value": 128
+    },
+    "114": {
+      "$type": "lineHeights",
+      "$value": 128
+    },
+    "115": {
+      "$type": "lineHeights",
+      "$value": 128
+    },
+    "116": {
+      "$type": "lineHeights",
+      "$value": 128
+    }
+  },
+  "fontWeights": {
+    "inter-0": {
+      "$type": "fontWeights",
+      "$value": "Thin"
+    },
+    "inter-1": {
+      "$type": "fontWeights",
+      "$value": "Extra Light"
+    },
+    "inter-2": {
+      "$type": "fontWeights",
+      "$value": "Light"
+    },
+    "inter-3": {
+      "$type": "fontWeights",
+      "$value": "Regular"
+    },
+    "inter-4": {
+      "$type": "fontWeights",
+      "$value": "Medium"
+    },
+    "inter-5": {
+      "$type": "fontWeights",
+      "$value": "Semi Bold"
+    },
+    "inter-6": {
+      "$type": "fontWeights",
+      "$value": "Bold"
+    },
+    "inter-7": {
+      "$type": "fontWeights",
+      "$value": "Extra Bold"
+    },
+    "inter-8": {
+      "$type": "fontWeights",
+      "$value": "Black"
+    }
+  },
+  "fontSize": {
+    "0": {
+      "$type": "fontSizes",
+      "$value": 12
+    },
+    "1": {
+      "$type": "fontSizes",
+      "$value": 14
+    },
+    "2": {
+      "$type": "fontSizes",
+      "$value": 16
+    },
+    "3": {
+      "$type": "fontSizes",
+      "$value": 18
+    },
+    "4": {
+      "$type": "fontSizes",
+      "$value": 20
+    },
+    "5": {
+      "$type": "fontSizes",
+      "$value": 24
+    },
+    "6": {
+      "$type": "fontSizes",
+      "$value": 30
+    },
+    "7": {
+      "$type": "fontSizes",
+      "$value": 36
+    },
+    "8": {
+      "$type": "fontSizes",
+      "$value": 48
+    },
+    "9": {
+      "$type": "fontSizes",
+      "$value": 60
+    },
+    "10": {
+      "$type": "fontSizes",
+      "$value": 72
+    },
+    "11": {
+      "$type": "fontSizes",
+      "$value": 96
+    },
+    "12": {
+      "$type": "fontSizes",
+      "$value": 128
+    }
+  },
+  "letterSpacing": {
+    "0": {
+      "$type": "letterSpacing",
+      "$value": 0
+    }
+  },
+  "paragraphSpacing": {
+    "0": {
+      "$type": "paragraphSpacing",
+      "$value": 0
+    }
+  },
+  "text-xs": {
+    "font-thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.0}",
+        "fontSize": "{fontSize.0}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "font-extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.0}",
+        "fontSize": "{fontSize.0}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.0}",
+        "fontSize": "{fontSize.0}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.0}",
+        "fontSize": "{fontSize.0}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.0}",
+        "fontSize": "{fontSize.0}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.0}",
+        "fontSize": "{fontSize.0}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.0}",
+        "fontSize": "{fontSize.0}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.0}",
+        "fontSize": "{fontSize.0}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.0}",
+        "fontSize": "{fontSize.0}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-sm": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.9}",
+        "fontSize": "{fontSize.1}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.9}",
+        "fontSize": "{fontSize.1}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.9}",
+        "fontSize": "{fontSize.1}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.9}",
+        "fontSize": "{fontSize.1}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.9}",
+        "fontSize": "{fontSize.1}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.9}",
+        "fontSize": "{fontSize.1}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.9}",
+        "fontSize": "{fontSize.1}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.9}",
+        "fontSize": "{fontSize.1}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.9}",
+        "fontSize": "{fontSize.1}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-base": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.18}",
+        "fontSize": "{fontSize.2}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.18}",
+        "fontSize": "{fontSize.2}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.18}",
+        "fontSize": "{fontSize.2}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.18}",
+        "fontSize": "{fontSize.2}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.18}",
+        "fontSize": "{fontSize.2}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.18}",
+        "fontSize": "{fontSize.2}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.18}",
+        "fontSize": "{fontSize.2}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.18}",
+        "fontSize": "{fontSize.2}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.18}",
+        "fontSize": "{fontSize.2}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-lg": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.3}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.3}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.3}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.3}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.3}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.3}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.3}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.3}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.3}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-xl": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.4}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.4}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.4}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.4}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.4}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.4}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.4}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.4}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.27}",
+        "fontSize": "{fontSize.4}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-2xl": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.45}",
+        "fontSize": "{fontSize.5}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.45}",
+        "fontSize": "{fontSize.5}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.45}",
+        "fontSize": "{fontSize.5}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.45}",
+        "fontSize": "{fontSize.5}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.45}",
+        "fontSize": "{fontSize.5}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.45}",
+        "fontSize": "{fontSize.5}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.45}",
+        "fontSize": "{fontSize.5}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.45}",
+        "fontSize": "{fontSize.5}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.45}",
+        "fontSize": "{fontSize.5}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-3xl": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.54}",
+        "fontSize": "{fontSize.6}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.54}",
+        "fontSize": "{fontSize.6}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.54}",
+        "fontSize": "{fontSize.6}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.54}",
+        "fontSize": "{fontSize.6}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.54}",
+        "fontSize": "{fontSize.6}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.54}",
+        "fontSize": "{fontSize.6}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.54}",
+        "fontSize": "{fontSize.6}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.54}",
+        "fontSize": "{fontSize.6}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.54}",
+        "fontSize": "{fontSize.6}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-4xl": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.63}",
+        "fontSize": "{fontSize.7}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.63}",
+        "fontSize": "{fontSize.7}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.63}",
+        "fontSize": "{fontSize.7}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.63}",
+        "fontSize": "{fontSize.7}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.63}",
+        "fontSize": "{fontSize.7}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.63}",
+        "fontSize": "{fontSize.7}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.63}",
+        "fontSize": "{fontSize.7}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.63}",
+        "fontSize": "{fontSize.7}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.63}",
+        "fontSize": "{fontSize.7}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-5xl": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.72}",
+        "fontSize": "{fontSize.8}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.72}",
+        "fontSize": "{fontSize.8}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.72}",
+        "fontSize": "{fontSize.8}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.72}",
+        "fontSize": "{fontSize.8}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.72}",
+        "fontSize": "{fontSize.8}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.72}",
+        "fontSize": "{fontSize.8}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.72}",
+        "fontSize": "{fontSize.8}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.72}",
+        "fontSize": "{fontSize.8}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.72}",
+        "fontSize": "{fontSize.8}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-6xl": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.81}",
+        "fontSize": "{fontSize.9}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.81}",
+        "fontSize": "{fontSize.9}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.81}",
+        "fontSize": "{fontSize.9}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.81}",
+        "fontSize": "{fontSize.9}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.81}",
+        "fontSize": "{fontSize.9}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.81}",
+        "fontSize": "{fontSize.9}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.81}",
+        "fontSize": "{fontSize.9}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.81}",
+        "fontSize": "{fontSize.9}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.81}",
+        "fontSize": "{fontSize.9}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-7xl": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.90}",
+        "fontSize": "{fontSize.10}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.90}",
+        "fontSize": "{fontSize.10}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.90}",
+        "fontSize": "{fontSize.10}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.90}",
+        "fontSize": "{fontSize.10}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.90}",
+        "fontSize": "{fontSize.10}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.90}",
+        "fontSize": "{fontSize.10}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.90}",
+        "fontSize": "{fontSize.10}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.90}",
+        "fontSize": "{fontSize.10}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.90}",
+        "fontSize": "{fontSize.10}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-8xl": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.99}",
+        "fontSize": "{fontSize.11}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.99}",
+        "fontSize": "{fontSize.11}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.99}",
+        "fontSize": "{fontSize.11}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.99}",
+        "fontSize": "{fontSize.11}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.99}",
+        "fontSize": "{fontSize.11}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.99}",
+        "fontSize": "{fontSize.11}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.99}",
+        "fontSize": "{fontSize.11}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.99}",
+        "fontSize": "{fontSize.11}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.99}",
+        "fontSize": "{fontSize.11}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "text-9xl": {
+    "thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-0}",
+        "lineHeight": "{lineHeights.108}",
+        "fontSize": "{fontSize.12}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extralight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-1}",
+        "lineHeight": "{lineHeights.108}",
+        "fontSize": "{fontSize.12}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "light": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-2}",
+        "lineHeight": "{lineHeights.108}",
+        "fontSize": "{fontSize.12}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "normal": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-3}",
+        "lineHeight": "{lineHeights.108}",
+        "fontSize": "{fontSize.12}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-4}",
+        "lineHeight": "{lineHeights.108}",
+        "fontSize": "{fontSize.12}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "semibold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-5}",
+        "lineHeight": "{lineHeights.108}",
+        "fontSize": "{fontSize.12}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "bold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-6}",
+        "lineHeight": "{lineHeights.108}",
+        "fontSize": "{fontSize.12}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "extrabold": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-7}",
+        "lineHeight": "{lineHeights.108}",
+        "fontSize": "{fontSize.12}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    },
+    "black": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{fontFamilies.inter}",
+        "fontWeight": "{fontWeights.inter-8}",
+        "lineHeight": "{lineHeights.108}",
+        "fontSize": "{fontSize.12}",
+        "letterSpacing": "{letterSpacing.0}",
+        "paragraphSpacing": "{paragraphSpacing.0}",
+        "paragraphIndent": "{paragraphIndent.0}",
+        "textCase": "{textCase.none}",
+        "textDecoration": "{textDecoration.none}"
+      }
+    }
+  },
+  "textCase": {
+    "none": {
+      "$type": "textCase",
+      "$value": "none"
+    }
+  },
+  "textDecoration": {
+    "none": {
+      "$type": "textDecoration",
+      "$value": "none"
+    }
+  },
+  "paragraphIndent": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0px"
+    }
+  }
+}

@@ -1,0 +1,310 @@
+<script>
+/* ===== Pantalla Employees ===== */
+const Emp = {
+  filters: { search: '', departmentId: '', status: '' },
+  list: { items: [], counts: { all: 0, active: 0, inactive: 0 } },
+  selectedId: null,
+  fees: { search: '', status: '', page: 1, pageSize: 10, data: null },
+  opts: null,
+  collapsed: false,
+  reqList: 0,
+  reqFees: 0,
+  imp: null,
+
+  async loadOpts() {
+    if (!Emp.opts) Emp.opts = await api('departments.options');
+    return Emp.opts;
+  },
+
+  async loadList() {
+    const req = ++Emp.reqList;
+    try {
+      const r = await api('employees.list', Emp.filters);
+      if (req !== Emp.reqList) return;
+      Emp.list = r;
+      Emp.renderChips();
+      Emp.renderList();
+    } catch (e) { toast(errMsg(e), 'error'); }
+  },
+
+  renderChips() {
+    const c = Emp.list.counts;
+    const chip = (key, label, n) => html`<button type="button" class="chip" data-action="emp-chip" data-id="${key}" aria-pressed="${(Emp.filters.status || 'all') === key}">${label} (${n})</button>`;
+    const chipsBox = document.getElementById('emp-chips');
+    if (!chipsBox) return; // la pantalla cambió mientras llegaba la respuesta
+    chipsBox.innerHTML = html`${chip('all', 'All', c.all)}${chip('active', 'Active', c.active)}${chip('inactive', 'Inactive', c.inactive)}`.s;
+  },
+
+  renderList() {
+    const ul = document.getElementById('emp-list');
+    if (!ul) return;
+    if (!Emp.list.items.length) { ul.innerHTML = '<li class="empty">No employees found.</li>'; return; }
+    ul.innerHTML = Emp.list.items.map((e) => html`
+      <li class="list-item${e.id === Emp.selectedId ? ' is-selected' : ''}${e.status === 'inactive' ? ' is-off' : ''}">
+        <button type="button" class="list-main" data-action="emp-select" data-id="${e.id}" aria-pressed="${e.id === Emp.selectedId}">
+          <span class="avatar">${icon('user')}</span>
+          <span class="grow">
+            <b class="truncate">${e.name}</b>
+            <span class="sub truncate">${[e.department, e.role].filter(Boolean).join(' - ') || 'No department'}${e.status === 'inactive' ? ' · Inactive' : ''}</span>
+            <span class="sub truncate">${e.email}</span>
+          </span>
+        </button>
+        ${kebab('Actions for ' + e.name, [
+          { action: 'emp-details', label: 'View details', id: e.id },
+          { action: 'emp-edit', label: 'Edit', id: e.id },
+          { action: 'emp-toggle', label: e.status === 'active' ? 'Inactivate' : 'Activate', id: e.id },
+        ])}
+      </li>`.s).join('');
+  },
+
+  selected() { return Emp.list.items.find((e) => e.id === Emp.selectedId) || null; },
+
+  renderDetail() {
+    const box = document.getElementById('emp-detail');
+    if (!box) return;
+    const sel = Emp.selected();
+    if (!sel) { box.innerHTML = '<div class="empty">Select an employee to see their fees.</div>'; return; }
+    box.innerHTML = html`
+      <div class="detail-head">
+        <div class="row">
+          <h2 class="panel-title">${sel.name}</h2>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-brand" data-action="fee-import">Import</button>
+          <button type="button" class="btn btn-accent" data-action="fee-add">Add fee</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div><label class="lbl" for="fee-search">Search</label>
+          <div class="search"><input id="fee-search" class="input" type="search" placeholder="Search..." data-input="fee-search" value="${Emp.fees.search}" autocomplete="off">${icon('search')}</div></div>
+      </div>
+      <div id="fee-table"></div>`.s;
+    Emp.renderFees();
+  },
+
+  async loadFees() {
+    if (!Emp.selectedId) return;
+    const req = ++Emp.reqFees;
+    try {
+      const r = await api('employeeFees.list', { employeeId: Emp.selectedId, search: Emp.fees.search, page: Emp.fees.page, pageSize: Emp.fees.pageSize });
+      if (req !== Emp.reqFees) return;
+      Emp.fees.data = r;
+      Emp.renderFees();
+    } catch (e) { toast(errMsg(e), 'error'); }
+  },
+
+  renderFees() {
+    const box = document.getElementById('fee-table');
+    if (!box) return;
+    const d = Emp.fees.data;
+    if (!d) { box.innerHTML = '<p class="muted">Loading…</p>'; return; }
+    const from = d.total ? (d.page - 1) * d.pageSize + 1 : 0;
+    const to = Math.min(d.total, d.page * d.pageSize);
+    const last = Math.max(1, Math.ceil(d.total / d.pageSize));
+    const pg = (act, name, ic, off) => html`<button type="button" class="icon-btn" data-action="fee-page" data-id="${act}" aria-label="${name}"${off ? raw(' disabled') : raw('')}>${icon(ic)}</button>`;
+    box.innerHTML = html`${Assign.tableHtml(d.items, 'employee')}
+      <div class="pager"><span>${from} - ${to} of ${d.total}</span>
+        <span>${pg('first', 'First page', 'first', d.page <= 1)}${pg('prev', 'Previous page', 'left', d.page <= 1)}${pg('next', 'Next page', 'right', d.page >= last)}${pg('last', 'Last page', 'last', d.page >= last)}</span></div>`.s;
+  },
+
+  select(id) {
+    Emp.selectedId = id;
+    Emp.fees = { search: '', page: 1, pageSize: 10, data: null };
+    Assign.editing = null;
+    Emp.renderList();
+    Emp.renderDetail();
+    Emp.loadFees();
+  },
+
+};
+
+Assign.ctx.employee = {
+  ownerKey: 'employeeId',
+  api: { options: 'employeeFees.options', add: 'employeeFees.add', setPrice: 'employeeFees.setPrice', remove: 'employeeFees.remove' },
+  render: () => Emp.renderFees(),
+  reload: () => Emp.loadFees(),
+};
+
+Pages['/employees'] = {
+  title: 'Employees',
+  async mount(el) {
+    Emp.filters = { search: '', departmentId: '', status: '' };
+    Emp.selectedId = null; Emp.collapsed = false; Emp.opts = null;
+    el.innerHTML = html`
+      <div class="page-head"><h1 class="page-title">Employees</h1><button type="button" class="btn btn-accent" data-action="emp-create">Create Employee</button></div>
+      <div class="split" id="emp-split">
+        <button type="button" class="collapse-tab" data-action="emp-collapse" aria-expanded="true" aria-label="Hide employee list"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 4v16L4 12z"/></svg></button>
+        <section class="split-left" aria-label="Employee list">
+          <div class="filters">
+            <div><label class="lbl" for="emp-search">Search</label>
+              <div class="search"><input id="emp-search" class="input" type="search" placeholder="Search..." data-input="emp-search" autocomplete="off">${icon('search')}</div></div>
+            <div><label class="lbl" for="emp-dept">Department</label>
+              <select id="emp-dept" class="input" data-change="emp-dept"><option value="">All</option></select></div>
+          </div>
+          <div class="chips" id="emp-chips"></div>
+          <ul class="list" id="emp-list"><li class="empty">Loading…</li></ul>
+        </section>
+        <section class="split-right" id="emp-detail" aria-label="Fees"></section>
+      </div>`.s;
+    Emp.renderChips();
+    Emp.renderDetail();
+    Emp.loadList();
+    try {
+      const o = await Emp.loadOpts();
+      const sel = document.getElementById('emp-dept');
+      if (sel) sel.innerHTML = '<option value="">All</option>' + o.departments.map((d) => html`<option value="${d.id}">${d.name}</option>`.s).join('');
+    } catch (e) { toast(errMsg(e), 'error'); }
+  },
+};
+
+Inputs['emp-search'] = (el) => { Emp.filters.search = el.value; Emp.loadList(); };
+Changes['emp-dept'] = (el) => { Emp.filters.departmentId = el.value; Emp.loadList(); };
+Inputs['fee-search'] = (el) => { Emp.fees.search = el.value; Emp.fees.page = 1; Emp.loadFees(); };
+
+Actions['emp-chip'] = (el) => { Emp.filters.status = el.dataset.id === 'all' ? '' : el.dataset.id; Emp.loadList(); };
+Actions['emp-select'] = (el) => Emp.select(el.dataset.id);
+Actions['emp-collapse'] = () => {
+  Emp.collapsed = !Emp.collapsed;
+  document.getElementById('emp-split').classList.toggle('is-collapsed', Emp.collapsed);
+  setCollapseTab(document.querySelector('#emp-split .collapse-tab'), Emp.collapsed, 'employee');
+};
+
+/* ----- Crear / editar empleado ----- */
+const roleOptions = (depId) => [{ value: '', label: depId ? 'Select a role' : 'Select a department first' }]
+  .concat(Emp.opts.roles.filter((r) => r.departmentId === depId).map((r) => ({ value: r.id, label: r.name })));
+
+async function openEmployeeForm(id) {
+  try {
+    const [o, cur] = await Promise.all([Emp.loadOpts(), id ? api('employees.get', { id }) : Promise.resolve(null)]);
+    Modal.open({ title: cur ? 'Edit Employee' : 'Add Employee', body: html`
+      <form data-submit="emp-form" class="stack" novalidate>
+        <input type="hidden" name="id" value="${cur ? cur.id : ''}">
+        ${field('Name', 'name', cur && cur.name, { required: true, max: 120 })}
+        ${field('Address', 'address', cur && cur.address, { required: true, textarea: true, max: 300, placeholder: 'Enter address' })}
+        ${phoneFields(cur && cur.phoneCountry, cur && cur.phone, true)}
+        ${field('Email', 'email', cur && cur.email, { required: true, type: 'email', max: 120 })}
+        <div class="grid-2">
+          ${selectField('Department', 'departmentId', [{ value: '', label: 'None' }].concat(o.departments.map((d) => ({ value: d.id, label: d.name }))), cur && cur.departmentId, { change: 'emp-form-dep' })}
+          ${selectField('Role', 'roleId', roleOptions(cur ? cur.departmentId : ''), cur && cur.roleId)}
+        </div>
+        ${field('Payment methods', 'paymentMethods', cur && cur.paymentMethods, { textarea: true, max: 500, placeholder: 'Enter payment details' })}
+        <label class="check"><input type="checkbox" name="admin" value="1"${cur && cur.accessRole === 'admin' ? raw(' checked') : raw('')}> Administrator access</label>
+        <div class="actions"><button type="submit" class="btn btn-accent">${cur ? 'Save' : 'Create'}</button></div>
+      </form>` });
+  } catch (e) { toast(errMsg(e), 'error'); }
+}
+Changes['emp-form-dep'] = (el) => {
+  const role = document.getElementById('f-roleId');
+  role.innerHTML = roleOptions(el.value).map((o) => html`<option value="${o.value}">${o.label}</option>`.s).join('');
+};
+Submits['emp-form'] = async (form, data, btn) => {
+  Modal.hideError();
+  const code = parseDialCode(data.phoneCountry);
+  if (!code) { Modal.error('Choose a country code from the list.'); return; }
+  const payload = Object.assign({}, data, { phoneCountry: code, accessRole: data.admin ? 'admin' : 'worker' });
+  delete payload.admin;
+  try {
+    const r = await busy(btn, () => (data.id ? api('employees.update', payload) : api('employees.create', payload)));
+    Modal.close();
+    toast(data.id ? 'Employee updated' : 'Employee created');
+    await Emp.loadList();
+    if (!data.id) Emp.select(r.id);
+    else if (data.id === Emp.selectedId) Emp.renderDetail();
+  } catch (e) { Modal.error(errMsg(e)); }
+};
+Actions['emp-create'] = () => openEmployeeForm(null);
+Actions['emp-edit'] = (el) => openEmployeeForm(el.dataset.id);
+
+/* ----- Detalle y estado ----- */
+async function toggleEmployee(id) {
+  const e = Emp.list.items.find((x) => x.id === id);
+  if (!e) return;
+  const to = e.status === 'active' ? 'inactive' : 'active';
+  const label = to === 'inactive' ? 'Inactivate' : 'Activate';
+  if (!(await confirmDialog(label + ' employee', label + ' ' + e.name + '?', label, to === 'inactive'))) return;
+  try {
+    await api('employees.setStatus', { id, status: to });
+    toast('Employee ' + (to === 'inactive' ? 'inactivated' : 'activated'));
+    Emp.loadList();
+  } catch (err) { toast(errMsg(err), 'error'); }
+}
+Actions['emp-toggle'] = (el) => toggleEmployee(el.dataset.id);
+Actions['emp-details'] = async (el) => {
+  try {
+    const e = await api('employees.get', { id: el.dataset.id });
+    const row = (k, v) => html`<dt>${k}</dt><dd>${v || '-'}</dd>`;
+    Modal.open({ title: 'Details', body: html`
+      <dl class="detail-list" style="margin:0">
+        ${row('Name', e.name)}${row('Address', e.address)}${row('Phone number', e.phoneCountry + ' ' + e.phone)}${row('Email', e.email)}
+        ${row('Department & Role', [e.department, e.role].filter(Boolean).join(' - '))}${row('Payment Methods', e.paymentMethods)}
+        <div class="detail-meta"><div><dt>Created at</dt><dd>${fmtDate(e.createdAt)}</dd></div><div><dt>Status</dt><dd>${cap(e.status)}</dd></div></div>
+      </dl>
+      <div class="actions actions-split">
+        <button type="button" class="btn ${e.status === 'active' ? 'btn-danger' : 'btn-brand'}" data-action="emp-toggle" data-id="${e.id}">${e.status === 'active' ? 'Inactivate' : 'Activate'}</button>
+        <span class="row"><button type="button" class="btn btn-brand" data-action="emp-fees" data-id="${e.id}">Fees</button>
+        <button type="button" class="btn btn-accent" data-action="emp-edit" data-id="${e.id}">Edit</button></span>
+      </div>` });
+  } catch (err) { toast(errMsg(err), 'error'); }
+};
+Actions['emp-fees'] = (el) => { Modal.close(); Emp.select(el.dataset.id); };
+
+/* ----- Tarifas del empleado: se asignan desde el catálogo (ver js_assign.html) ----- */
+Actions['fee-add'] = () => Assign.openAdd('employee', Emp.selectedId);
+Actions['fee-page'] = (el) => {
+  const d = Emp.fees.data; if (!d) return;
+  const last = Math.max(1, Math.ceil(d.total / d.pageSize));
+  const m = { first: 1, prev: d.page - 1, next: d.page + 1, last: last }[el.dataset.id];
+  Emp.fees.page = Math.min(last, Math.max(1, m));
+  Emp.loadFees();
+};
+
+/* ----- Import Fees (2 pasos) ----- */
+Actions['fee-import'] = () => {
+  Emp.imp = { mode: null };
+  Modal.open({ title: 'Import Fees', body: html`
+    <div class="choice-grid">
+      <button type="button" class="choice" data-action="imp-mode" data-id="employee" aria-pressed="false"><b>From Employee</b>Replicate the fees using another employee as a mirror</button>
+      <button type="button" class="choice is-alt" data-action="imp-mode" data-id="role" aria-pressed="false"><b>From Role</b>Replicate the fees based on department and role</button>
+    </div>
+    <div class="actions"><button type="button" id="imp-next" class="btn btn-accent" data-action="imp-next" disabled>Next</button></div>` });
+};
+Actions['imp-mode'] = (el) => {
+  Emp.imp.mode = el.dataset.id;
+  document.querySelectorAll('[data-action=imp-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b === el)));
+  document.getElementById('imp-next').disabled = false;
+};
+Actions['imp-next'] = async (el) => {
+  try {
+    await busy(el, async () => {
+      const o = await Emp.loadOpts();
+      let step;
+      if (Emp.imp.mode === 'employee') {
+        const all = await api('employees.options');
+        const others = all.filter((x) => x.id !== Emp.selectedId);
+        step = selectField('Copy fees from', 'sourceEmployeeId', [{ value: '', label: 'Select an employee' }].concat(others.map((x) => ({ value: x.id, label: x.name + (x.status === 'inactive' ? ' (inactive)' : '') }))), '', { required: true });
+      } else {
+        step = html`${selectField('Department', 'departmentId', [{ value: '', label: 'Select a department' }].concat(o.departments.map((d) => ({ value: d.id, label: d.name }))), '', { required: true, change: 'imp-dep' })}
+          ${selectField('Role', 'roleId', roleOptions(''), '', { required: true })}`;
+      }
+      Modal.setBody(html`<form data-submit="imp-run" class="stack" novalidate>${step}
+        <p class="muted small">Prices are copied and the date is set to today. Fees already assigned to this employee are skipped.</p>
+        <div class="actions"><button type="button" class="btn btn-brand" data-action="fee-import">Back</button><button type="submit" class="btn btn-accent">Import</button></div></form>`);
+    });
+  } catch (e) { Modal.error(errMsg(e)); }
+};
+Changes['imp-dep'] = (el) => {
+  document.getElementById('f-roleId').innerHTML = roleOptions(el.value).map((o) => html`<option value="${o.value}">${o.label}</option>`.s).join('');
+};
+Submits['imp-run'] = async (form, data, btn) => {
+  Modal.hideError();
+  if (!(data.sourceEmployeeId || data.roleId)) { Modal.error('Please complete the selection.'); return; }
+  try {
+    const r = await busy(btn, () => (Emp.imp.mode === 'employee'
+      ? api('employeeFees.importFromEmployee', { targetEmployeeId: Emp.selectedId, sourceEmployeeId: data.sourceEmployeeId })
+      : api('employeeFees.importFromRole', { targetEmployeeId: Emp.selectedId, departmentId: data.departmentId, roleId: data.roleId })));
+    Modal.close();
+    toast(r.created + ' fee(s) imported' + (r.skipped ? ', ' + r.skipped + ' skipped' : ''));
+    Emp.fees.page = 1; Emp.loadFees();
+  } catch (e) { Modal.error(errMsg(e)); }
+};
+</script>

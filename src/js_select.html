@@ -1,0 +1,194 @@
+<script>
+/* ===== Select propio =====
+ * Reemplaza el desplegable nativo por una lista con el mismo estilo que el selector de país.
+ * El <select> original sigue en el DOM (oculto): conserva el valor para FormData y recibe el evento
+ * "change", así que el resto del código no cambia. Se aplica solo a todo `select.input`. */
+const Dd = (() => {
+  const SEARCH_MIN = 8; // con más opciones que esto, la lista incluye un buscador
+  let current = null; // { sel, active, visible: [índices de opción], searchable }
+
+  const labelOf = (sel) => { const o = sel.options[sel.selectedIndex]; return o ? o.text : ''; };
+
+  function sync(sel) {
+    if (!sel._dd) return;
+    const t = labelOf(sel);
+    if (sel._dd.btn.textContent !== t) sel._dd.btn.textContent = t;
+  }
+
+  function enhance(sel) {
+    if (sel._dd || !sel.parentNode) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'dd';
+    sel.parentNode.insertBefore(wrap, sel);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'input dd-btn';
+    btn.setAttribute('role', 'combobox');
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    const lab = sel.id ? document.querySelector('label[for="' + sel.id + '"]') : null;
+    if (lab) { lab.id = lab.id || sel.id + '-lbl'; btn.setAttribute('aria-labelledby', lab.id); }
+    else if (sel.getAttribute('aria-label')) btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
+    const list = document.createElement('ul');
+    list.className = 'dd-list hidden';
+    list.setAttribute('role', 'listbox');
+    list.id = (sel.id || 'dd') + '-list';
+    btn.setAttribute('aria-controls', list.id);
+    sel.classList.add('dd-native');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+    wrap.append(btn, sel, list);
+    sel._dd = { wrap, btn, list };
+    sync(sel);
+  }
+
+  function scan() {
+    document.querySelectorAll('select.input').forEach(enhance);
+    document.querySelectorAll('select.dd-native').forEach(sync);
+  }
+
+  function renderOptions(sel) {
+    const { list } = sel._dd;
+    const q = (current.query || '').trim().toLowerCase();
+    current.visible = [...sel.options].map((o, i) => i).filter((i) => !q || sel.options[i].text.toLowerCase().includes(q));
+    list.querySelectorAll('li:not(.dd-search)').forEach((li) => li.remove());
+    list.insertAdjacentHTML('beforeend', current.visible.length
+      ? current.visible.map((i) => '<li role="option" id="' + list.id + '-' + i + '" data-i="' + i + '" aria-selected="' + (i === sel.selectedIndex) + '">' + esc(sel.options[i].text) + '</li>').join('')
+      : '<li role="presentation" class="dd-empty">No results</li>');
+  }
+
+  function openList(sel) {
+    close();
+    const { btn, list } = sel._dd;
+    const searchable = sel.options.length > SEARCH_MIN;
+    list.innerHTML = searchable
+      ? '<li role="presentation" class="dd-search"><input type="text" class="input dd-search-input" placeholder="Search..." autocomplete="off" aria-label="Filter options" aria-controls="' + list.id + '"></li>'
+      : '';
+    current = { sel, active: Math.max(0, sel.selectedIndex), visible: [], query: '', searchable };
+    renderOptions(sel);
+    list.classList.remove('hidden');
+    const r = btn.getBoundingClientRect();
+    list.style.width = r.width + 'px';
+    list.style.left = r.left + 'px';
+    const h = list.offsetHeight;
+    const below = window.innerHeight - r.bottom;
+    list.style.top = (below >= h + 8 || r.top < h + 8 ? r.bottom + 2 : r.top - h - 2) + 'px';
+    btn.setAttribute('aria-expanded', 'true');
+    highlight();
+    if (searchable) { const i = list.querySelector('.dd-search-input'); if (i && i.focus) i.focus(); }
+  }
+
+  function highlight() {
+    if (!current) return;
+    const { btn, list } = current.sel._dd;
+    const items = [...list.querySelectorAll('li[role=option]')];
+    items.forEach((li) => li.classList.toggle('is-active', Number(li.dataset.i) === current.active));
+    const li = items.find((x) => Number(x.dataset.i) === current.active);
+    if (li) {
+      if (li.scrollIntoView) li.scrollIntoView({ block: 'nearest' });
+      btn.setAttribute('aria-activedescendant', li.id);
+    } else btn.removeAttribute('aria-activedescendant');
+  }
+
+  /** Mueve la opción activa entre las visibles (con el filtro aplicado). */
+  function step(dir) {
+    const v = current.visible;
+    if (!v.length) return;
+    const pos = v.indexOf(current.active);
+    current.active = v[(pos < 0 ? (dir > 0 ? 0 : v.length - 1) : (pos + dir + v.length) % v.length)];
+    highlight();
+  }
+
+  function close(refocus) {
+    if (!current) return;
+    const { btn, list } = current.sel._dd;
+    list.classList.add('hidden');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.removeAttribute('aria-activedescendant');
+    if (refocus) btn.focus();
+    current = null;
+  }
+
+  function choose(sel, i) {
+    const changed = sel.selectedIndex !== i;
+    sel.selectedIndex = i;
+    sync(sel);
+    close(true);
+    if (changed) sel.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  const selOf = (btn) => btn.closest('.dd').querySelector('select');
+  const isBtn = (t) => t && t.matches && t.matches('.dd-btn');
+
+  document.addEventListener('click', (e) => {
+    const lab = e.target.closest && e.target.closest('label[for]');
+    if (lab) {
+      const s = document.getElementById(lab.getAttribute('for'));
+      if (s && s._dd) { e.preventDefault(); s._dd.btn.focus(); return; }
+    }
+    const b = e.target.closest && e.target.closest('.dd-btn');
+    if (b) { const sel = selOf(b); if (current && current.sel === sel) close(); else openList(sel); return; }
+    if (current && !e.target.closest('.dd-list')) close();
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    const li = e.target.closest && e.target.closest('.dd-list li[role=option]');
+    if (!li) return;
+    e.preventDefault();
+    choose(current.sel, Number(li.dataset.i));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!isBtn(e.target)) return;
+    const sel = selOf(e.target);
+    const open = current && current.sel === sel;
+    const n = sel.options.length;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!open) { openList(sel); return; }
+      step(e.key === 'ArrowDown' ? 1 : -1);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (open) choose(sel, current.active); else openList(sel);
+    } else if (e.key === 'Escape' && open) {
+      e.stopPropagation(); close(true);
+    } else if (e.key === 'Tab' && open) {
+      close();
+    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      // búsqueda por letra: salta a la siguiente opción que empiece por ella
+      const c = e.key.toLowerCase();
+      const start = open ? current.active : sel.selectedIndex;
+      for (let k = 1; k <= n; k++) {
+        const i = (start + k) % n;
+        if (sel.options[i].text.toLowerCase().startsWith(c)) {
+          if (open) { current.active = i; highlight(); } else { sel.selectedIndex = i; sync(sel); sel.dispatchEvent(new Event('change', { bubbles: true })); }
+          break;
+        }
+      }
+    }
+  }, true);
+
+  document.addEventListener('input', (e) => {
+    if (!current || !e.target.matches || !e.target.matches('.dd-search-input')) return;
+    current.query = e.target.value;
+    renderOptions(current.sel);
+    current.active = current.visible.includes(current.sel.selectedIndex) && !current.query ? current.sel.selectedIndex : (current.visible[0] === undefined ? -1 : current.visible[0]);
+    highlight();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!current || !e.target.matches || !e.target.matches('.dd-search-input')) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (current.active >= 0) choose(current.sel, current.active); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+    else if (e.key === 'Tab') close();
+  }, true);
+
+  window.addEventListener('scroll', (e) => { if (current && !(e.target.closest && e.target.closest('.dd-list'))) close(); }, true);
+  window.addEventListener('resize', () => close());
+  document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('select.dd-native')) sync(e.target); }, true);
+
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  scan();
+  return { scan };
+})();
+</script>

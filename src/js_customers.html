@@ -1,0 +1,160 @@
+<script>
+/* ===== Pantalla Customers: tabla paginada, detalle y formulario crear/editar ===== */
+const Cus = {
+  search: '', view: 'table', page: 1, pageSize: 10, data: null, req: 0,
+  sizes: { table: 10, cards: 12 },
+
+  async load() {
+    const req = ++Cus.req;
+    try {
+      const r = await api('customers.list', { search: Cus.search, page: Cus.page, pageSize: Cus.pageSize });
+      if (req !== Cus.req) return;
+      Cus.data = r;
+      Cus.render();
+    } catch (e) { toast(errMsg(e), 'error'); }
+  },
+
+  render() {
+    const box = document.getElementById('cus-table');
+    if (!box) return;
+    const d = Cus.data;
+    if (!d) { box.innerHTML = '<p class="muted">Loading…</p>'; return; }
+    const from = d.total ? (d.page - 1) * d.pageSize + 1 : 0;
+    const to = Math.min(d.total, d.page * d.pageSize);
+    const last = Math.max(1, Math.ceil(d.total / d.pageSize));
+    const pg = (act, name, ic, off) => html`<button type="button" class="icon-btn" data-action="cus-page" data-id="${act}" aria-label="${name}"${off ? raw(' disabled') : raw('')}>${icon(ic)}</button>`;
+    const body = Cus.view === 'cards' ? Cus.cards(d) : Cus.table(d);
+    const foot = html`<div class="pager"><span>${from} - ${to} of ${d.total}</span>
+        <span>${pg('first', 'First page', 'first', d.page <= 1)}${pg('prev', 'Previous page', 'left', d.page <= 1)}${pg('next', 'Next page', 'right', d.page >= last)}${pg('last', 'Last page', 'last', d.page >= last)}</span></div>`;
+    box.innerHTML = html`${body}${foot}`.s;
+  },
+
+  menu(c) {
+    return kebab('Actions for ' + c.name, [
+      { action: 'cus-details', label: 'View details', id: c.id },
+      { action: 'cus-edit', label: 'Edit', id: c.id },
+      { action: 'cus-toggle', label: c.status === 'active' ? 'Inactivate' : 'Activate', id: c.id },
+    ]);
+  },
+
+  cards(d) {
+    if (!d.items.length) return html`<div class="empty">No customers found.</div>`;
+    return html`<ul class="cards">${d.items.map((c) => html`
+      <li class="cus-card${c.status === 'inactive' ? ' is-off' : ''}">
+        <div class="cus-card-top">
+          <span class="avatar">${icon('store')}</span>
+          <button type="button" class="cus-card-title" data-action="cus-details" data-id="${c.id}"><b class="truncate">${c.name}</b><span>${c.code}</span></button>
+          ${Cus.menu(c)}
+        </div>
+        <p>${c.address}</p>
+        <div class="cus-card-foot"><span class="phone">${c.phone || 'No phone'}</span><span class="badge${c.status === 'inactive' ? ' is-inactive' : ''}">${cap(c.status)}</span></div>
+      </li>`)}</ul>`;
+  },
+
+  table(d) {
+    return html`
+      <div class="table-wrap"><table class="grid">
+        <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Phone Number</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          ${d.items.length ? d.items.map((c) => html`<tr${c.status === 'inactive' ? raw(' class="is-off"') : raw('')}>
+            <td>${c.code}</td><td>${c.name}</td><td>${c.phone || '-'}</td><td>${fmtDate(c.createdAt)}</td><td>${cap(c.status)}</td>
+            <td class="ops">${Cus.menu(c)}</td></tr>`) : html`<tr><td colspan="6" class="empty">No customers found.</td></tr>`}
+        </tbody></table></div>`;
+  },
+
+  find(id) { return Cus.data && Cus.data.items.find((c) => c.id === id); },
+};
+
+Pages['/customers'] = {
+  title: 'Customers',
+  mount(el) {
+    Cus.search = ''; Cus.page = 1; Cus.data = null; Cus.view = 'table'; Cus.pageSize = Cus.sizes.table;
+    el.innerHTML = html`
+      <div class="page-head"><h1 class="page-title">Customers</h1><button type="button" class="btn btn-accent" data-action="cus-create">Create</button></div>
+      <div class="toolbar">
+        <div><label class="lbl" for="cus-search">Search</label>
+          <div class="search"><input id="cus-search" class="input" type="search" placeholder="Search..." data-input="cus-search" autocomplete="off">${icon('search')}</div></div>
+        <div class="status-sel"><label class="lbl" for="cus-view">Change view</label>
+          <select id="cus-view" class="input" data-change="cus-view"><option value="table">Table</option><option value="cards">Cards</option></select></div>
+      </div>
+      <div id="cus-table"></div>`.s;
+    Cus.render();
+    Cus.load();
+  },
+};
+
+Changes['cus-view'] = (el) => {
+  Cus.view = el.value === 'cards' ? 'cards' : 'table';
+  Cus.pageSize = Cus.sizes[Cus.view];
+  Cus.page = 1; Cus.data = null;
+  Cus.render();
+  Cus.load();
+};
+Inputs['cus-search'] =(el) => { Cus.search = el.value; Cus.page = 1; Cus.load(); };
+Actions['cus-page'] = (el) => {
+  const d = Cus.data; if (!d) return;
+  const last = Math.max(1, Math.ceil(d.total / d.pageSize));
+  const m = { first: 1, prev: d.page - 1, next: d.page + 1, last: last }[el.dataset.id];
+  Cus.page = Math.min(last, Math.max(1, m));
+  Cus.load();
+};
+
+async function openCustomerForm(id) {
+  try {
+    const cur = id ? await api('customers.get', { id }) : null;
+    Modal.open({ title: cur ? 'Edit Customer' : 'Add Customer', body: html`
+      <form data-submit="cus-form" class="stack" novalidate>
+        <input type="hidden" name="id" value="${cur ? cur.id : ''}">
+        ${field('Name', 'name', cur && cur.name, { required: true, max: 150 })}
+        ${field('Address', 'address', cur && cur.address, { required: true, textarea: true, max: 300, placeholder: 'Enter address' })}
+        ${phoneFields(cur && cur.phoneCountry, cur && cur.phone, false)}
+        ${field('Notes', 'notes', cur && cur.notes, { textarea: true, max: 1000, placeholder: 'Enter notes' })}
+        <div class="actions"><button type="submit" class="btn btn-accent">${cur ? 'Save' : 'Create'}</button></div>
+      </form>` });
+  } catch (e) { toast(errMsg(e), 'error'); }
+}
+Submits['cus-form'] = async (form, data, btn) => {
+  Modal.hideError();
+  const payload = Object.assign({}, data);
+  if (String(data.phone || '').trim()) {
+    const code = parseDialCode(data.phoneCountry);
+    if (!code) { Modal.error('Choose a country code from the list.'); return; }
+    payload.phoneCountry = code;
+  } else { payload.phoneCountry = ''; }
+  try {
+    await busy(btn, () => (data.id ? api('customers.update', payload) : api('customers.create', payload)));
+    Modal.close();
+    toast(data.id ? 'Customer updated' : 'Customer created');
+    Cus.load();
+  } catch (e) { Modal.error(errMsg(e)); }
+};
+Actions['cus-create'] = () => openCustomerForm(null);
+Actions['cus-edit'] = (el) => openCustomerForm(el.dataset.id);
+
+Actions['cus-details'] = async (el) => {
+  try {
+    const c = await api('customers.get', { id: el.dataset.id });
+    const row = (k, v) => html`<dt>${k}</dt><dd style="white-space:pre-line">${v || '-'}</dd>`;
+    Modal.open({ title: 'Details', body: html`
+      <dl class="detail-list" style="margin:0">
+        ${row('Name', c.name)}${row('Address', c.address)}${row('Phone number', c.phone ? c.phoneCountry + ' ' + c.phone : '')}${row('Notes', c.notes)}
+        <div class="detail-meta"><div><dt>Created at</dt><dd>${fmtDate(c.createdAt)}</dd></div><div><dt>Status</dt><dd>${cap(c.status)}</dd></div></div>
+      </dl>
+      <div class="actions actions-split">
+        <button type="button" class="btn ${c.status === 'active' ? 'btn-danger' : 'btn-brand'}" data-action="cus-toggle" data-id="${c.id}">${c.status === 'active' ? 'Inactivate' : 'Activate'}</button>
+        <button type="button" class="btn btn-accent" data-action="cus-edit" data-id="${c.id}">Edit</button>
+      </div>` });
+  } catch (e) { toast(errMsg(e), 'error'); }
+};
+Actions['cus-toggle'] = async (el) => {
+  try {
+    const c = await api('customers.get', { id: el.dataset.id });
+    const to = c.status === 'active' ? 'inactive' : 'active';
+    const label = to === 'inactive' ? 'Inactivate' : 'Activate';
+    if (!(await confirmDialog(label + ' customer', label + ' ' + c.name + '?', label, to === 'inactive'))) return;
+    await api('customers.setStatus', { id: c.id, status: to });
+    toast('Customer ' + (to === 'inactive' ? 'inactivated' : 'activated'));
+    Cus.load();
+  } catch (e) { toast(errMsg(e), 'error'); }
+};
+</script>
